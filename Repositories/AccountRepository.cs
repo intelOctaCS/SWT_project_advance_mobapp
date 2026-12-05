@@ -15,10 +15,10 @@ public class AccountRepository
 
     //CRUD functions
 
-    //Pasabot ani.. is mag create siya table sa supabase
+    //Pasabot ani.. is mag create siya new row sa supabase 
     public async Task<AccountModel?> AddAccountAsync(AccountModel account)
     {
-       var client = await _supabaseClientProvider.GetClientAsync();
+        var client = await _supabaseClientProvider.GetClientAsync();
         var response = await client.From<AccountModel>().Insert(account);
 
         return response.Models.FirstOrDefault();

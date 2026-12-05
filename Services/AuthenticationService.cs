@@ -12,9 +12,9 @@ public class AuthenticationService
     }
 
     //SIGN UP
-    public async Task<AccountModel?> SignUpAsync(string username, string password)
+    public async Task<AccountModel?> SignUpAsync(AccountModel newAccount)
     {
-       username = username.Trim();
+       var username = newAccount.Username.Trim();
 
        var existingAccount = await _accountRepository.GetAccountByUsernameAsync(username);
 
@@ -23,16 +23,7 @@ public class AuthenticationService
             throw new Exception("Username already exists.");
         }
 
-         var newAccount = new AccountModel
-        {
-            Username = username,
-            Password = password,
-            CreatedAt = DateTime.UtcNow
-        };
-
         return await _accountRepository.AddAccountAsync(newAccount);
-
-
     }
 
     //LOGIN

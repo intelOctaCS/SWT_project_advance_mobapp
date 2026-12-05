@@ -11,18 +11,7 @@ public class SupabaseClientProvider
     private readonly SemaphoreSlim _lock = new(1, 1);
 
     private Task<Client>? _initializationTask;
-
-    public Client client;
     public static SupabaseClientProvider Instance => _instance.Value;
-
-    //dili na dapat i access ang constructor, so private siya since singleton pattern maann... kato pag last kay recursive ang instantiation
-    private SupabaseClientProvider()
-    {
-    
-
-        //client = Instance.GetClientAsync().Result;
-
-    }
 
     public async Task<Client> GetClientAsync()
     {
@@ -45,7 +34,7 @@ public class SupabaseClientProvider
         }
     }
 
-    private async Task<Client> InitializeAsync()
+    public async Task<Client> InitializeAsync()
     {
         await using var stream = await FileSystem.OpenAppPackageFileAsync("appsettings.json"); //open 
 

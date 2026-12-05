@@ -3,7 +3,7 @@ using Models;
 using Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-
+using MauiAlerts = CommunityToolkit.Maui.Alerts;
 namespace ViewModels;
 
 public partial class AuthenticationViewModel : ObservableObject
@@ -16,13 +16,9 @@ public partial class AuthenticationViewModel : ObservableObject
 
     [ObservableProperty]
     private string password = string.Empty;
-
-    // UI STATE
     [ObservableProperty]
-    private string errorMessage = string.Empty;
+    private string email = string.Empty;
 
-    [ObservableProperty]
-    private string successMessage = string.Empty;
 
     [ObservableProperty]
     private bool isBusy;
@@ -37,39 +33,42 @@ public partial class AuthenticationViewModel : ObservableObject
         _authenticationService = new AuthenticationService();
     }
 
-
+    
     // SIGN UP
     [RelayCommand]
     private async Task SignUpAsync()
     {
+        AccountModel newAccount = new AccountModel
+        {
+            Username = Username,
+            Password = Password,
+            Email = Email,
+            CreatedAt = DateTime.UtcNow
+        };
         if (IsBusy)
             return;
-
-        ErrorMessage = string.Empty;
-        SuccessMessage = string.Empty;
 
         try
         {
             IsBusy = true;
 
-            var account = await _authenticationService.SignUpAsync(
-                Username,
-                Password
-            );
+            var account = await _authenticationService.SignUpAsync(newAccount);
 
             if (account == null)
             {
-                ErrorMessage = "Sign up failed.";
+                await MauiAlerts.Toast.Make("Sign up failed. Please try again.").Show();
                 return;
             }
 
-            SuccessMessage = "Sign up successful!";
-
+            await MauiAlerts.Toast.Make("Sign up successful!").Show();
             Password = string.Empty;
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"Error: {ex.Message}";
+            await MauiAlerts.Toast.Make($"Error: {ex.Message}").Show();
+            System.Diagnostics.Debug.WriteLine($"Message: {ex.Message}");
+           
+
         }
         finally
         {
@@ -85,9 +84,6 @@ public partial class AuthenticationViewModel : ObservableObject
         if (IsBusy)
             return;
 
-        ErrorMessage = string.Empty;
-        SuccessMessage = string.Empty;
-
         try
         {
             IsBusy = true;
@@ -99,19 +95,18 @@ public partial class AuthenticationViewModel : ObservableObject
 
             if (account == null)
             {
-                ErrorMessage = "Invalid username or password.";
+                await MauiAlerts.Toast.Make("Invalid username or password.").Show();
                 return;
             }
 
             CurrentAccount = account;
-
-            SuccessMessage = $"Login successful! Welcome, {account.Username}.";
+            await MauiAlerts.Toast.Make($"Login successful! Welcome, {account.Username}.").Show();
 
             Password = string.Empty;
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"Error: {ex.Message}";
+            await MauiAlerts.Toast.Make($"Error: {ex.Message}").Show();
         }
         finally
         {
@@ -122,16 +117,13 @@ public partial class AuthenticationViewModel : ObservableObject
 
     // LOGOUT
     [RelayCommand]
-    private Task LogoutAsync()
+    private async Task  LogoutAsync()
     {
         CurrentAccount = null;
 
         Username = string.Empty;
         Password = string.Empty;
 
-        ErrorMessage = string.Empty;
-        SuccessMessage = "Logout successful!";
-
-        return Task.CompletedTask;
+        await Task.CompletedTask;
     }
 }

@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Handlers;
 
 namespace SWT_project_advance_mobapp
 {
@@ -9,12 +11,18 @@ namespace SWT_project_advance_mobapp
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
+#if ANDROID
+EntryHandler.Mapper.AppendToMapping("RemoveUnderline", (handler, view) =>
+{
+    handler.PlatformView.Background = null;
+});
+#endif
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
