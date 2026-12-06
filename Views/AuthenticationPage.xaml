@@ -30,14 +30,14 @@
                     StrokeThickness="1"
                     WidthRequest="250"
                     StrokeShape="RoundRectangle 15">
-                <Entry Placeholder="Enter Username" />
+                <Entry Placeholder="Enter Username" Text="{Binding UsernameLogin}"/>
             </Border>
             <Label Text="Password" />
             <Border Stroke="DodgerBlue"
                     StrokeThickness="1"
                     WidthRequest="250"
                     StrokeShape="RoundRectangle 15">
-                <Entry Placeholder="Enter Password" />
+                <Entry Placeholder="Enter Password" Text="{Binding PasswordLogin}" />
             </Border>
         </VerticalStackLayout>
         <VerticalStackLayout  Grid.Row="2" Spacing="10">
@@ -83,7 +83,7 @@
                         WidthRequest="250"
                         StrokeShape="RoundRectangle 15">
                     <Entry Placeholder="Enter Username"
-                        Text="{Binding Username}"/>
+                        Text="{Binding UsernameSignUp}"/>
                 </Border>
 
                 <Label Text="Email" />
@@ -94,7 +94,7 @@
                         StrokeShape="RoundRectangle 15">
                     <Entry Placeholder="Enter Email"
                            Keyboard="Email"
-                           Text="{Binding Email}"/>
+                           Text="{Binding EmailSignUp}"/>
                 </Border>
 
                 <Label Text="Password" />
@@ -105,7 +105,7 @@
                         StrokeShape="RoundRectangle 15">
                     <Entry Placeholder="Enter Password"
                            IsPassword="True"
-                           Text="{Binding Password}"/>
+                           Text="{Binding PasswordSignUp}"/>
                 </Border>
 
             </VerticalStackLayout>

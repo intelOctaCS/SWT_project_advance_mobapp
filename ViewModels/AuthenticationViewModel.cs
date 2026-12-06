@@ -10,15 +10,20 @@ public partial class AuthenticationViewModel : ObservableObject
 {
     private readonly AuthenticationService _authenticationService;
 
-    // FORM DATA
+    // Sign up Inputs
     [ObservableProperty]
-    private string username = string.Empty;
+    private string usernameSignUp = string.Empty;
 
     [ObservableProperty]
-    private string password = string.Empty;
+    private string passwordSignUp = string.Empty;
     [ObservableProperty]
-    private string email = string.Empty;
+    private string emailSignUp = string.Empty;
 
+    //Login Inputs
+    [ObservableProperty]
+    private string usernameLogin = string.Empty;
+    [ObservableProperty]
+    private string passwordLogin = string.Empty;
 
     [ObservableProperty]
     private bool isBusy;
@@ -40,9 +45,9 @@ public partial class AuthenticationViewModel : ObservableObject
     {
         AccountModel newAccount = new AccountModel
         {
-            Username = Username,
-            Password = Password,
-            Email = Email,
+            Username =  UsernameSignUp,
+            Password = PasswordSignUp,
+            Email = EmailSignUp,
             CreatedAt = DateTime.UtcNow
         };
         if (IsBusy)
@@ -61,7 +66,7 @@ public partial class AuthenticationViewModel : ObservableObject
             }
 
             await MauiAlerts.Toast.Make("Sign up successful!").Show();
-            Password = string.Empty;
+            PasswordSignUp = string.Empty;
         }
         catch (Exception ex)
         {
@@ -76,7 +81,13 @@ public partial class AuthenticationViewModel : ObservableObject
         }
     }
 
+    private async Task LogInSuccessfullAsync()
+    {
+        await Shell.Current.GoToAsync("//MainPage");
+        await MauiAlerts.Toast.Make($"Login successful! Welcome, {CurrentAccount!.Username}.").Show();
 
+
+    }
     // LOGIN
     [RelayCommand]
     private async Task LoginAsync()
@@ -89,8 +100,8 @@ public partial class AuthenticationViewModel : ObservableObject
             IsBusy = true;
 
             var account = await _authenticationService.LoginAsync(
-                Username,
-                Password
+                UsernameLogin,
+                PasswordLogin
             );
 
             if (account == null)
@@ -100,13 +111,14 @@ public partial class AuthenticationViewModel : ObservableObject
             }
 
             CurrentAccount = account;
-            await MauiAlerts.Toast.Make($"Login successful! Welcome, {account.Username}.").Show();
 
-            Password = string.Empty;
+            PasswordLogin = string.Empty;
+            await LogInSuccessfullAsync();
         }
         catch (Exception ex)
         {
             await MauiAlerts.Toast.Make($"Error: {ex.Message}").Show();
+            System.Diagnostics.Debug.WriteLine($"Message: {ex.Message}");   
         }
         finally
         {
@@ -121,8 +133,8 @@ public partial class AuthenticationViewModel : ObservableObject
     {
         CurrentAccount = null;
 
-        Username = string.Empty;
-        Password = string.Empty;
+        UsernameLogin = string.Empty;
+        PasswordLogin = string.Empty;
 
         await Task.CompletedTask;
     }
