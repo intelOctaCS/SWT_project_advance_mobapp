@@ -6,6 +6,7 @@
              xmlns:vm="clr-namespace:ViewModels"
              x:DataType="vm:AuthenticationViewModel"
             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}"
+             SafeAreaEdges="All"
              >
     <VerticalStackLayout 
         VerticalOptions="Center" 
@@ -54,7 +55,12 @@
                     <Label Grid.Column="1" 
                         TextColor="#FF9B30FE"
                         HorizontalTextAlignment="End" 
-                        Text="Forgot Password?" />               
+                        Text="Forgot Password?">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnForgotPasswordTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+
                     </Grid>
 
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
@@ -93,6 +99,7 @@
                         VerticalTextAlignment="Center"/>
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
+
                 <VerticalStackLayout  Grid.Row="2" Spacing="10">
 
                 <Button  Text="Login"  HeightRequest="50"
@@ -193,7 +200,6 @@
                 </VerticalStackLayout>
 
             </Grid>
-    </VerticalStackLayout>
-   
+    </VerticalStackLayout>   
     
 </ContentPage>
