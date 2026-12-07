@@ -18,4 +18,17 @@ public partial class AuthenticationPage : ContentPage
 		SignUpGrid.IsVisible = false;
 		LoginGrid.IsVisible = true;
 	}
+	private void OnEyeTapped(object sender, TappedEventArgs e)
+	{
+		if (PasswordEntry.IsPassword)
+		{
+			PasswordEntry.IsPassword = false;
+			EyeImage.Source = "eye_show.svg"; 
+		}
+		else
+		{
+			PasswordEntry.IsPassword = true;
+			EyeImage.Source = "eye_slash.svg"; 
+		}
+	}
 }

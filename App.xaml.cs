@@ -10,7 +10,7 @@ namespace SWT_project_advance_mobapp
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AuthenticationPage());
+            return new Window(new AppShell());
         }
     }
 }
