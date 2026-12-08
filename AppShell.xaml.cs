@@ -7,6 +7,7 @@ namespace SWT_project_advance_mobapp
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(ForgotPasswordPage), typeof(ForgotPasswordPage));
+            Routing.RegisterRoute(nameof(EmailVerificationPage), typeof(EmailVerificationPage));
         }
         
     }

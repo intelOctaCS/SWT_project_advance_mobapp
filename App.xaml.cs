@@ -1,5 +1,4 @@
-﻿using SWT_project_advance_mobapp.Views;
-using Microsoft.Maui.Controls.PlatformConfiguration;
+﻿using Microsoft.Maui.Controls.PlatformConfiguration;
 using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
 namespace SWT_project_advance_mobapp
 {
