@@ -17,17 +17,20 @@ namespace SWT_project_advance_mobapp
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-#if ANDROID
-EntryHandler.Mapper.AppendToMapping("RemoveUnderline", (handler, view) =>
-{
-    handler.PlatformView.Background = null;
-});
-#endif
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
+            builder.Services.AddSingleton<ViewModels.ForgotPasswordViewModel>();
 
-            return builder.Build();
+
+            #if ANDROID
+            EntryHandler.Mapper.AppendToMapping("RemoveUnderline", (handler, view) =>
+            {
+                handler.PlatformView.Background = null;
+            });
+            #endif
+            #if DEBUG
+                        builder.Logging.AddDebug();
+            #endif
+
+                        return builder.Build();
         }
     }
 }
