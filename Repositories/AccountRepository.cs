@@ -24,12 +24,23 @@ public class AccountRepository
         return response.Models.FirstOrDefault();
     }
 
+ 
     public async Task<AccountModel?> GetAccountByUsernameAsync(string username)
     {
         var client = await _supabaseClientProvider.GetClientAsync();
         var response = await client.From<AccountModel>().Where(acc => acc.Username == username).Get();
 
         return response.Models.FirstOrDefault();
+    }
+
+    // Gina mean ani kay iya eh hash ang pass sa supabase database kay para dili siya plain text
+    public async Task UpdatePasswordAsync(int id, string passwordHash)
+    {
+        var client = await _supabaseClientProvider.GetClientAsync();
+        await client.From<AccountModel>()
+                    .Where(acc => acc.Id == id)
+                    .Set(acc => acc.Password, passwordHash)
+                    .Update();
     }
     
 
