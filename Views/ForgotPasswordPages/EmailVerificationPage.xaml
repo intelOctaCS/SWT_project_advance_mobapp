@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SWT_project_advance_mobapp.Views.EmailVerificationPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:DataType="vm:ForgotPasswordViewModel"
+             Title="Vertification"
+             Shell.BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
+
+             >
+    <Grid HorizontalOptions="Center"
+        Margin="20"
+        RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Label 
+            Grid.Row="0" 
+            Text="Enter Verification Code"
+            HorizontalTextAlignment="Center"
+            FontAttributes="Bold"
+            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
+            />
+        <VerticalStackLayout Grid.Row="1"
+            Spacing="10"
+            >
+             <Border 
+                Stroke="Transparent"
+                WidthRequest="250"
+                BackgroundColor="{AppThemeBinding 
+                        Light={StaticResource LightSurface}, 
+                        Dark={StaticResource DarkSurface}}"
+                StrokeShape="RoundRectangle 10"
+                >
+                <Entry 
+                    Margin="10,0,0,0"
+                    Placeholder="Enter Code" 
+                    Keyboard="Numeric"/>
+
+            </Border>
+            <VerticalStackLayout 
+                WidthRequest="250">
+                <Label
+                    Text="Resend Code"
+                    IsVisible="{Binding ResendCodeButtonIsVisible}"
+                    TextColor="#FF9B30FE"
+                    TextDecorations="Underline"
+                    HorizontalTextAlignment="Center"
+                    >
+                    
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RequestCodeCommand}"/>
+                    </Label.GestureRecognizers>
+                    
+                </Label>
+                <HorizontalStackLayout 
+                    IsVisible="{Binding ResendCountDownIsVisible}"
+                    HorizontalOptions="Center"
+                    Spacing="3">
+
+                    <Label Text="Resend Code in" 
+                            TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}"/>
+                    <Label Text="{Binding ResendCountdown}" TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}" />
+                    <Label Text="s" 
+                        TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}"/>
+
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+
+        </VerticalStackLayout>
+        <Button Grid.Row="2"
+            Margin="0, 20, 0 ,0"
+            Text="Verify"
+            Command="{Binding RequestCodeCommand}"
+            >
+
+        </Button>
+    </Grid>
+</ContentPage>
