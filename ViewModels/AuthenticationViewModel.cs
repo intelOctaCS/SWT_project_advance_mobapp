@@ -4,6 +4,9 @@ using Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MauiAlerts = CommunityToolkit.Maui.Alerts;
+using SWT_project_advance_mobapp.Views;
+using CommunityToolkit.Maui.Extensions;
+using CommunityToolkit.Maui.Views;
 namespace ViewModels;
 
 public partial class AuthenticationViewModel : ObservableObject
@@ -38,11 +41,20 @@ public partial class AuthenticationViewModel : ObservableObject
         _authenticationService = new AuthenticationService();
     }
 
-    
+
+    private async Task SignUpSuccessful()
+    {
+
+
+
+        
+    }
     // SIGN UP
     [RelayCommand]
     private async Task SignUpAsync()
     {
+        if (IsBusy)
+            return;
         AccountModel newAccount = new AccountModel
         {
             Username =  UsernameSignUp,
@@ -50,23 +62,25 @@ public partial class AuthenticationViewModel : ObservableObject
             Email = EmailSignUp,
             CreatedAt = DateTime.UtcNow
         };
-        if (IsBusy)
-            return;
+        
+        var popup= new SignUpProcessingPopup(this); 
+        
+        Shell.Current.ShowPopup(popup);
+        
 
         try
         {
             IsBusy = true;
 
             var account = await _authenticationService.SignUpAsync(newAccount);
-
+    
             if (account == null)
             {
                 await MauiAlerts.Toast.Make("Sign up failed. Please try again.").Show();
                 return;
             }
 
-            await MauiAlerts.Toast.Make("Sign up successful!").Show();
-            PasswordSignUp = string.Empty;
+
         }
         catch (Exception ex)
         {

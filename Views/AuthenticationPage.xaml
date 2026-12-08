@@ -17,6 +17,7 @@
             HorizontalOptions="Center" 
             RowSpacing="20"
             x:Name="LoginGrid"
+            x:FieldModifier="public"
             >
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto" />
@@ -117,6 +118,7 @@
             </Grid>
 
             <Grid x:Name="SignUpGrid"
+                x:FieldModifier="public"
                 IsVisible="False"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"

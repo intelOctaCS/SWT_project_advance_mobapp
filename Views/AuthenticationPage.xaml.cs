@@ -33,6 +33,6 @@ public partial class AuthenticationPage : ContentPage
 	}
 	private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
 	{
-		await Shell.Current.GoToAsync(nameof(ForgotPasswordPage));
+		await Shell.Current.GoToAsync("ForgotPasswordPage");
 	}
 }

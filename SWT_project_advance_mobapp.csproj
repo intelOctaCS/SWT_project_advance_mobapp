@@ -58,7 +58,7 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-	<Page Include="Views/ForgotPasswordPage.xaml" /><Page Include="Views/ForgotPasswordEmailOtp.xaml" /><Page Include="Views/EmailVertification.xaml" /><Page Include="Views/ForgotPasswordPages/EmailVerificationPage.xaml" /></ItemGroup>
+	<Page Include="Views/ForgotPasswordPage.xaml" /><Page Include="Views/ForgotPasswordEmailOtp.xaml" /><Page Include="Views/EmailVertification.xaml" /><Page Include="Views/ForgotPasswordPages/EmailVerificationPage.xaml" /><Page Include="Views/SignUpProcessingPopUp.xaml" /></ItemGroup>
 
 
 	<ItemGroup>
