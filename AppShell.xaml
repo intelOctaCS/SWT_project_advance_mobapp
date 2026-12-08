@@ -10,7 +10,16 @@
         Route ="AuthenticationPage"
         ContentTemplate="{DataTemplate local:AuthenticationPage}"
         Shell.NavBarIsVisible="False"/>
-
+    
+    <ShellContent
+        Route ="ForgotPasswordPage"
+        ContentTemplate="{DataTemplate local:ForgotPasswordPage}"
+        Shell.NavBarIsVisible="True"/>
+    <ShellContent
+        Route ="EmailVerificationPage"
+        ContentTemplate="{DataTemplate local:EmailVerificationPage}"
+        Shell.NavBarIsVisible="True"
+        />
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"

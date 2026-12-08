@@ -6,6 +6,7 @@
              xmlns:vm="clr-namespace:ViewModels"
              x:DataType="vm:AuthenticationViewModel"
             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}"
+             SafeAreaEdges="All"
              >
     <VerticalStackLayout 
         VerticalOptions="Center" 
@@ -47,9 +48,21 @@
                             Margin="10, 0,0,0"
                               Text="{Binding UsernameLogin}"/>
                     </Border>
-                    <Label 
+                    <Grid ColumnDefinitions="*, Auto" >
+                    <Label Grid.Column="0"
                         Text="Password" 
                         TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
+                    <Label Grid.Column="1" 
+                        TextColor="#FF9B30FE"
+                        HorizontalTextAlignment="End" 
+                        Text="Forgot Password?">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnForgotPasswordTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    </Grid>
+
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
                             Stroke="Transparent"
                             StrokeThickness="1"
@@ -79,7 +92,14 @@
                         </HorizontalStackLayout>
 
                     </Border>
+                    <HorizontalStackLayout>
+                    <CheckBox />
+                    <Label Text="Keep me logged in"
+                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
+                        VerticalTextAlignment="Center"/>
+                    </HorizontalStackLayout>
                 </VerticalStackLayout>
+
                 <VerticalStackLayout  Grid.Row="2" Spacing="10">
 
                 <Button  Text="Login"  HeightRequest="50"
@@ -158,7 +178,7 @@
                             Margin="10, 0, 0, 0"
                             Text="{Binding PasswordSignUp}"/>
                     </Border>
-
+           
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Row="2"
@@ -180,7 +200,6 @@
                 </VerticalStackLayout>
 
             </Grid>
-    </VerticalStackLayout>
-   
+    </VerticalStackLayout>   
     
 </ContentPage>

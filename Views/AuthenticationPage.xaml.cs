@@ -31,4 +31,8 @@ public partial class AuthenticationPage : ContentPage
 			EyeImage.Source = "eye_slash.svg"; 
 		}
 	}
+	private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
+	{
+		await Shell.Current.GoToAsync(nameof(ForgotPasswordPage));
+	}
 }
