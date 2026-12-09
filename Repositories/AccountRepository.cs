@@ -32,7 +32,12 @@ public class AccountRepository
 
         return response.Models.FirstOrDefault();
     }
-
+    public async Task<AccountModel?> GetAccountByEmailAsync(string email)
+    {
+        var client = await _supabaseClientProvider.GetClientAsync();
+        var response = await client.From<AccountModel>().Where(acc => acc.Email == email).Get();
+        return response.Models.FirstOrDefault();
+    }
     // Gina mean ani kay iya eh hash ang pass sa supabase database kay para dili siya plain text
     public async Task UpdatePasswordAsync(int id, string passwordHash)
     {
