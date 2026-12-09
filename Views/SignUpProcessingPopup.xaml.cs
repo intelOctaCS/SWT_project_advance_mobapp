@@ -1,40 +1,27 @@
 
 using CommunityToolkit.Maui.Views;
 using ViewModels;
-using System.ComponentModel;
 namespace SWT_project_advance_mobapp.Views;
 
 public partial class SignUpProcessingPopup : Popup
 {
+	private readonly AuthenticationViewModel _viewModel;
 	public SignUpProcessingPopup(AuthenticationViewModel vm)
 	{
 		InitializeComponent();
+		_viewModel = vm;
 		BindingContext= vm;
-
-		vm.PropertyChanged += OnViewModelPropertyChanged;
-
 	}
-	private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	private async void OnButtonClicked(object sender, EventArgs e)
 	{
-		if (e.PropertyName == nameof(AuthenticationViewModel.IsBusy))
+		if(_viewModel.IsSignedUp)
 		{
-			bool isBusy = ((AuthenticationViewModel)sender!).IsBusy;
-			if(isBusy)
-			{
-				ProcessingMessage.IsVisible=true;
-				SuccessfulMessage.IsVisible=false;
-			}else
-			{
-				ProcessingMessage.IsVisible=false;
-				SuccessfulMessage.IsVisible=true;
-				
-			}
+			_viewModel.ShowLoginCommand.Execute(null);
+		} 
+		else
+		{
+			_viewModel.ShowSignUpCommand.Execute(null);
 		}
-		
-	}
-	private async void OnContinueClicked(object sender, EventArgs e)
-	{
-
 		await CloseAsync();
 	}
 }

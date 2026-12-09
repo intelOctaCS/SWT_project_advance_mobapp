@@ -7,17 +7,6 @@ public partial class AuthenticationPage : ContentPage
 		InitializeComponent();
 		BindingContext = new ViewModels.AuthenticationViewModel();
 	}
-
-	private void OnsignUpTapped(object sender, TappedEventArgs e)
-	{
-		SignUpGrid.IsVisible = true;
-		LoginGrid.IsVisible = false;
-	}
-	private void OnLoginTapped(object sender, TappedEventArgs e)
-	{
-		SignUpGrid.IsVisible = false;
-		LoginGrid.IsVisible = true;
-	}
 	private void OnEyeTapped(object sender, TappedEventArgs e)
 	{
 		if (PasswordEntry.IsPassword)

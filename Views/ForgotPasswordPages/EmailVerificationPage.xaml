@@ -4,7 +4,7 @@
              x:Class="SWT_project_advance_mobapp.Views.EmailVerificationPage"
              xmlns:vm="clr-namespace:ViewModels"
              x:DataType="vm:ForgotPasswordViewModel"
-             Title="Vertification"
+             Title="Verification"
              Shell.BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
              BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
 

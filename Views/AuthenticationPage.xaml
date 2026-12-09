@@ -13,11 +13,9 @@
         HorizontalOptions="Center" 
         Spacing="20">
             <Grid VerticalOptions="Center" 
-            IsVisible="True" 
+            IsVisible="{Binding IsLoginVisible}" 
             HorizontalOptions="Center" 
             RowSpacing="20"
-            x:Name="LoginGrid"
-            x:FieldModifier="public"
             >
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto" />
@@ -111,15 +109,14 @@
                     TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
                         >
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnsignUpTapped"/>
-                    </Label.GestureRecognizers>        
+                        <TapGestureRecognizer Command="{Binding ShowSignUpCommand}"/>
+                    </Label.GestureRecognizers>     
                 </Label>
                 </VerticalStackLayout>
             </Grid>
 
-            <Grid x:Name="SignUpGrid"
-                x:FieldModifier="public"
-                IsVisible="False"
+            <Grid
+                IsVisible="{Binding IsSignUpVisible}"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 RowSpacing="20">
@@ -139,27 +136,42 @@
 
                 <VerticalStackLayout Grid.Row="1"
                                     Spacing="10">
-
+                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
                     <Label Text="Username" 
+                        WidthRequest="80"
+                        VerticalTextAlignment="Center"
                         TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
+                    <Label Text="{Binding UsernameSignUpMessage}" 
+                        FontSize="12"
+                        WidthRequest="150"
+                        VerticalTextAlignment="Center"
+                        TextColor="Red"/>
+                    </HorizontalStackLayout>
 
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
                             StrokeThickness="1"
                             WidthRequest="250"
-                            Stroke="Transparent"
+                            Stroke="{Binding UsernameSignUpBox}"
                             StrokeShape="RoundRectangle 10">
                         <Entry Placeholder="Enter Username"
                             Margin="10, 0, 0, 0"    
                             Text="{Binding UsernameSignUp}"/>
                     </Border>
-
+                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
                     <Label Text="Email" 
+                        WidthRequest="80"
+                        VerticalTextAlignment="Center"
                         TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-
+                    <Label Text="{Binding EmailSignUpMessage}" 
+                        FontSize="12"
+                        WidthRequest="150"
+                        VerticalTextAlignment="Center"
+                        TextColor="Red"/>
+                    </HorizontalStackLayout>
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
                             StrokeThickness="1"
                             WidthRequest="250"
-                            Stroke="Transparent"
+                            Stroke="{Binding EmailSignUpBox}"
                             StrokeShape="RoundRectangle 10">
                         <Entry Placeholder="Enter Email"
                             Keyboard="Email"
@@ -167,13 +179,21 @@
                             Text="{Binding EmailSignUp}"/>
                     </Border>
 
+                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
                     <Label Text="Password" 
+                        WidthRequest="80"
+                        VerticalTextAlignment="Center"
                         TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-
+                    <Label Text="{Binding PasswordSignUpMessage}" 
+                        FontSize="12"
+                        WidthRequest="150"
+                        VerticalTextAlignment="Center"
+                        TextColor="Red"/>
+                    </HorizontalStackLayout>
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
                             StrokeThickness="1"
                             WidthRequest="250"
-                            Stroke="Transparent"
+                            Stroke="{Binding PasswordSignUpBox}"
                             StrokeShape="RoundRectangle 10">
                         <Entry Placeholder="Enter Password"
                             IsPassword="True"
@@ -194,9 +214,9 @@
                         TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
                         TextDecorations="Underline"
                         HorizontalTextAlignment="Center">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnLoginTapped"/>
-                        </Label.GestureRecognizers>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowLoginCommand}"/>
+                    </Label.GestureRecognizers>  
                     </Label>
 
                 </VerticalStackLayout>

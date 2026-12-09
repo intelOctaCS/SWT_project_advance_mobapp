@@ -1,48 +1,52 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-               x:Class="SWT_project_advance_mobapp.Views.SignUpProcessingPopup"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                x:Class="SWT_project_advance_mobapp.Views.SignUpProcessingPopup"
+                xmlns:vm="clr-namespace:ViewModels"
+                x:DataType="vm:AuthenticationViewModel"               
                 BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},
-                                          Dark={StaticResource DarkBackground}}"
-                       >
+                    Dark={StaticResource DarkBackground}}"
+                        >
+    <toolkit:Popup.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InverseBoolConverted" />
+        </ResourceDictionary>
+    </toolkit:Popup.Resources>
 
+        <Grid
+            Padding="30">
 
-    <Grid
-        Padding="30">
+            <VerticalStackLayout
+                Spacing="20"
+                IsVisible="{Binding IsBusy}"
+                VerticalOptions="Center">
 
-        <VerticalStackLayout
-            x:Name="ProcessingMessage"
-            Spacing="20"
-            IsVisible="True"
-            VerticalOptions="Center">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                HorizontalOptions="Center" />
+                                
+               <Label Text="Processing your account..."
+                    HorizontalTextAlignment="Center" />
 
-            <ActivityIndicator IsRunning="True"
-                               HorizontalOptions="Center" />
+            </VerticalStackLayout>
 
-            <Label Text="Processing your account..."
-                   HorizontalOptions="Center" />
+            <VerticalStackLayout
+                Spacing="20"
+                IsVisible="{Binding IsBusy,Converter={StaticResource InverseBoolConverted}}"
+                VerticalOptions="Center">
 
-        </VerticalStackLayout>
+                <Label Text="{Binding Message}"
+                    HorizontalTextAlignment="Center" />
 
-        <VerticalStackLayout
-            x:Name="SuccessfulMessage"
-            Spacing="20"
-            IsVisible="False"
-            VerticalOptions="Center">
+                <Button Text="Continue" 
+                Clicked="OnButtonClicked" 
+                />
 
-            <Label Text="Account Created Successfully"
-                   HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
 
-            <Button Text="Continue" 
-               Clicked="OnContinueClicked" 
-               />
-
-        </VerticalStackLayout>
-
-    </Grid>
+        </Grid>
 
 
 
 </toolkit:Popup>
-    
+        

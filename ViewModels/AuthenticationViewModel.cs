@@ -7,20 +7,45 @@ using MauiAlerts = CommunityToolkit.Maui.Alerts;
 using SWT_project_advance_mobapp.Views;
 using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Maui.Views;
+using Repositories;
+using Microsoft.IdentityModel.Tokens;
+using Android.Accounts;
 namespace ViewModels;
 
 public partial class AuthenticationViewModel : ObservableObject
 {
     private readonly AuthenticationService _authenticationService;
-
+     private AccountRepository _accountRepository ;
     // Sign up Inputs
     [ObservableProperty]
     private string usernameSignUp = string.Empty;
 
     [ObservableProperty]
     private string passwordSignUp = string.Empty;
+
     [ObservableProperty]
     private string emailSignUp = string.Empty;
+
+    [ObservableProperty]
+    private bool isUsernameSignUpValid;
+
+    [ObservableProperty]
+    private bool isPasswordSignUpValid;
+
+    [ObservableProperty]
+    private bool isEmailSignUpValid ;
+    [ObservableProperty]
+    private string usernameSignUpMessage = string.Empty;
+    [ObservableProperty]
+    private Color usernameSignUpBox= Colors.Transparent;
+    [ObservableProperty]
+    private string passwordSignUpMessage = string.Empty;
+    [ObservableProperty]
+    private Color passwordSignUpBox = Colors.Transparent;
+    [ObservableProperty]
+    private string emailSignUpMessage = string.Empty;
+    [ObservableProperty]
+    private Color emailSignUpBox = Colors.Transparent;
 
     //Login Inputs
     [ObservableProperty]
@@ -32,6 +57,12 @@ public partial class AuthenticationViewModel : ObservableObject
     private bool isBusy;
 
     [ObservableProperty]
+    private string message;
+
+    [ObservableProperty]
+    private bool isSignedUp;
+
+    [ObservableProperty]
     private AccountModel? currentAccount;
 
 
@@ -39,15 +70,119 @@ public partial class AuthenticationViewModel : ObservableObject
     public AuthenticationViewModel()
     {
         _authenticationService = new AuthenticationService();
+        _accountRepository = new AccountRepository();
     }
 
-
-    private async Task SignUpSuccessful()
+    [ObservableProperty]
+    private bool isLoginVisible = true;
+    [ObservableProperty]
+    private bool isSignUpVisible = false;
+    [RelayCommand]
+    private void ShowLogin()
     {
+        IsLoginVisible=true;
+        IsSignUpVisible=false;
+    }
+    [RelayCommand]
+    private void ShowSignUp()
+    {
+        UsernameSignUp = string.Empty;
+        EmailSignUp=string.Empty;
+        PasswordSignUp=string.Empty;
+        IsLoginVisible=false;
+        IsSignUpVisible=true;    
+        UsernameSignUpBox=Colors.Transparent;
+        PasswordSignUpBox=Colors.Transparent;
+        EmailSignUpBox=Colors.Transparent;
+    }
 
+    partial void OnUsernameSignUpChanged(string value)
+    {
+        if(string.IsNullOrWhiteSpace(value))
+        {
+            UsernameSignUpBox= Colors.Red;
+            UsernameSignUpMessage = "Username is required.";
 
+            return;
+        }
+        if(value.Length <= 4)
+        {
+            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpMessage = "must be at least 4 characters.";
+            return;
+        }
 
+        UsernameSignUpBox=Colors.Transparent;
+        UsernameSignUpMessage = "";
+    }
+    partial void OnPasswordSignUpChanged(string value)
+    {
+        if(string.IsNullOrWhiteSpace(value))
+        {
+            PasswordSignUpBox= Colors.Red;
+            PasswordSignUpMessage = "Username is required.";
+
+            return;
+        }
+        if(value.Length <= 4)
+        {
+            PasswordSignUpBox = Colors.Red;
+            PasswordSignUpMessage = "must be at least 4 characters.";
+            return;
+        }
+        PasswordSignUpBox=Colors.Transparent;
+        PasswordSignUpMessage="";
         
+    }
+    partial void OnEmailSignUpChanged(string value)
+    {
+        EmailSignUpBox=Colors.Transparent;
+        EmailSignUpMessage="";
+    }
+    private async Task<bool> InputValidationsSignUpAsync()
+    {
+        bool isValid = true;
+        if(UsernameSignUp.Length <= 4)
+        {
+            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpMessage = "must be at least 4 characters.";
+            isValid = false;
+
+        }
+        if(string.IsNullOrWhiteSpace(UsernameSignUp))
+        {
+            UsernameSignUpMessage = "Username is required.";
+            UsernameSignUpBox = Colors.Red;
+            isValid = false;
+        }
+        if(PasswordSignUp.Length <= 4)
+        {
+            PasswordSignUpBox = Colors.Red;
+            PasswordSignUpMessage = "must be at least 4 characters.";
+            isValid = false;
+
+        }
+        if(string.IsNullOrWhiteSpace(PasswordSignUp))
+        {
+            PasswordSignUpMessage = "Password is required.";
+            PasswordSignUpBox=Colors.Red;
+            isValid = false;
+        }
+        var accountByUsername = await _accountRepository.GetAccountByUsernameAsync(UsernameSignUp);
+        if(accountByUsername != null)
+        {
+            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpMessage = "Username already exists.";
+            isValid = false;
+        }
+        var accountByEmail = await _accountRepository.GetAccountByEmailAsync(EmailSignUp);
+        if(accountByEmail != null)
+        {
+            EmailSignUpBox= Colors.Red;
+            EmailSignUpMessage="Email already used.";
+            isValid = false;
+        }
+        return isValid;
     }
     // SIGN UP
     [RelayCommand]
@@ -55,6 +190,11 @@ public partial class AuthenticationViewModel : ObservableObject
     {
         if (IsBusy)
             return;
+        bool isValid = await InputValidationsSignUpAsync();
+        if(!isValid)
+        {
+            return;
+        }
         AccountModel newAccount = new AccountModel
         {
             Username =  UsernameSignUp,
@@ -76,18 +216,21 @@ public partial class AuthenticationViewModel : ObservableObject
     
             if (account == null)
             {
-                await MauiAlerts.Toast.Make("Sign up failed. Please try again.").Show();
+                Message = "Sign up failed. Please try again.";
                 return;
             }
-
+            Message = "Sign up Successful you can now log in.";
+            IsSignedUp=true;
+            UsernameSignUp = string.Empty;
+            EmailSignUp=string.Empty;
+            PasswordSignUp=string.Empty;
 
         }
         catch (Exception ex)
         {
-            await MauiAlerts.Toast.Make($"Error: {ex.Message}").Show();
+            Message = $"Error: {ex.Message}";
             System.Diagnostics.Debug.WriteLine($"Message: {ex.Message}");
-           
-
+            IsSignedUp = false;
         }
         finally
         {
