@@ -141,6 +141,8 @@ public partial class AuthenticationViewModel : ObservableObject
     }
     private async Task<bool> InputValidationsSignUpAsync()
     {
+        try
+        {
         bool isValid = true;
         if(UsernameSignUp.Length <= 4)
         {
@@ -168,68 +170,95 @@ public partial class AuthenticationViewModel : ObservableObject
             PasswordSignUpBox=Colors.Red;
             isValid = false;
         }
-        var accountByUsername = await _accountRepository.GetAccountByUsernameAsync(UsernameSignUp);
-        if(accountByUsername != null)
+        if(!string.IsNullOrWhiteSpace(UsernameSignUp))
         {
-            UsernameSignUpBox = Colors.Red;
-            UsernameSignUpMessage = "Username already exists.";
-            isValid = false;
+            var accountByUsername = await _accountRepository.GetAccountByUsernameAsync(UsernameSignUp);
+            if(accountByUsername != null)
+            {
+                UsernameSignUpBox = Colors.Red;
+                UsernameSignUpMessage = "Username already exists.";
+                isValid = false;
+            }
         }
-        var accountByEmail = await _accountRepository.GetAccountByEmailAsync(EmailSignUp);
-        if(accountByEmail != null)
+
+        if(!string.IsNullOrWhiteSpace(EmailSignUp))
         {
-            EmailSignUpBox= Colors.Red;
-            EmailSignUpMessage="Email already used.";
-            isValid = false;
+            var accountByEmail = await _accountRepository.GetAccountByEmailAsync(EmailSignUp);
+            if(accountByEmail != null)
+            {
+                EmailSignUpBox= Colors.Red;
+                EmailSignUpMessage="Email already used.";
+                isValid = false;
+            }
         }
-        return isValid;
+
+        return isValid;        
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+
     }
     // SIGN UP
     [RelayCommand]
     private async Task SignUpAsync()
     {
         if (IsBusy)
-            return;
-        bool isValid = await InputValidationsSignUpAsync();
-        if(!isValid)
         {
             return;
         }
-        AccountModel newAccount = new AccountModel
-        {
-            Username =  UsernameSignUp,
-            Password = PasswordSignUp,
-            Email = EmailSignUp,
-            CreatedAt = DateTime.UtcNow
-        };
-        
-        var popup= new SignUpProcessingPopup(this); 
-        
-        Shell.Current.ShowPopup(popup);
-        
-
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
+            System.Diagnostics.Debug.WriteLine("Validating...");
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
+            bool isValid = await InputValidationsSignUpAsync();
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
+            System.Diagnostics.Debug.WriteLine("Done...");
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
+            if(!isValid)
+            {
+                return;
+            }
         try
         {
-            IsBusy = true;
 
+
+            IsBusy = true;
+        
+            var popup= new SignUpProcessingPopup(this); 
+            Shell.Current.ShowPopup(popup);
+
+            AccountModel newAccount = new AccountModel
+            {
+                Username =  UsernameSignUp,
+                Password = PasswordSignUp,
+                Email = EmailSignUp,
+                CreatedAt = DateTime.UtcNow
+            };
             var account = await _authenticationService.SignUpAsync(newAccount);
-    
             if (account == null)
             {
                 Message = "Sign up failed. Please try again.";
                 return;
             }
-            Message = "Sign up Successful you can now log in.";
             IsSignedUp=true;
+
+            Message = "Sign up Successful you can now log in.";
             UsernameSignUp = string.Empty;
             EmailSignUp=string.Empty;
             PasswordSignUp=string.Empty;
+            UsernameSignUpMessage=string.Empty;
+            EmailSignUpMessage=string.Empty;
+            PasswordSignUpMessage=string.Empty;
+
 
         }
         catch (Exception ex)
         {
             Message = $"Error: {ex.Message}";
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
             System.Diagnostics.Debug.WriteLine($"Message: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine("-----------------------------------");
             IsSignedUp = false;
         }
         finally

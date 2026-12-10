@@ -29,8 +29,8 @@ public class AccountRepository
     {
         var client = await _supabaseClientProvider.GetClientAsync();
         var response = await client.From<AccountModel>().Where(acc => acc.Username == username).Get();
-
         return response.Models.FirstOrDefault();
+
     }
     public async Task<AccountModel?> GetAccountByEmailAsync(string email)
     {
