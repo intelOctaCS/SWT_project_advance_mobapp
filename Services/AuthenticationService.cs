@@ -17,17 +17,24 @@ public class AuthenticationService
     public async Task<AccountModel?> SignUpAsync(AccountModel newAccount)
     {
         var username = newAccount.Username.Trim();
-
         if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(newAccount.Password))
         {
             throw new Exception("Username and password are required.");
         }
 
-        var existingAccount = await _accountRepository.GetAccountByUsernameAsync(username);
-
-        if (existingAccount != null)
+        var existingAccountByUsername = await _accountRepository.GetAccountByUsernameAsync(username);
+        if (existingAccountByUsername != null)
         {
-            throw new Exception("Username already exists.");
+            throw new Exception($"user '{username}' already exists.");
+        }
+        if(newAccount.Email!=null)
+        {
+            var email = newAccount.Email.Trim();
+            var existingAccountByEmail = await _accountRepository.GetAccountByEmailAsync(email);
+            if(existingAccountByEmail != null)
+            {
+                throw new Exception("Email already used");
+            }
         }
 
         // save the trimmed username, and ONLY the hash of the password (never the real one)

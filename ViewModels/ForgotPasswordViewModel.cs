@@ -50,7 +50,7 @@ public partial class ForgotPasswordViewModel : ObservableObject
     private async Task SubmitEmailAsync()
     {   
         await RequestCodeAsync();
-        await Shell.Current.GoToAsync(nameof(EmailVerificationPage));
+        await Shell.Current.GoToAsync("EmailVerificationPage");
     }
     
 }
