@@ -41,6 +41,11 @@ public class AccountRepository
     // Gina mean ani kay iya eh hash ang pass sa supabase database kay para dili siya plain text
     public async Task UpdatePasswordAsync(int id, string passwordHash)
     {
+        await ChangePasswordAsync(id, passwordHash);
+    }
+
+    public async Task ChangePasswordAsync(int id, string passwordHash)
+    {
         var client = await _supabaseClientProvider.GetClientAsync();
         await client.From<AccountModel>()
                     .Where(acc => acc.Id == id)
