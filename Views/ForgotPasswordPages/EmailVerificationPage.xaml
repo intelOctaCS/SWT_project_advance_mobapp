@@ -38,6 +38,7 @@
                 <Entry 
                     Margin="10,0,0,0"
                     Placeholder="Enter Code" 
+                    Text="{Binding VerificationCode}"
                     Keyboard="Numeric"/>
 
             </Border>
@@ -75,7 +76,7 @@
         <Button Grid.Row="2"
             Margin="0, 20, 0 ,0"
             Text="Verify"
-            Command="{Binding RequestCodeCommand}"
+            Command="{Binding VerifyCodeCommand}"
             >
 
         </Button>
