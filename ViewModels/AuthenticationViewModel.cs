@@ -297,6 +297,7 @@ public partial class AuthenticationViewModel : ObservableObject
             }
 
             CurrentAccount = account;
+            UserSession.CurrentAccount = account;
 
             PasswordLogin = string.Empty;
             await LogInSuccessfullAsync();
@@ -318,6 +319,7 @@ public partial class AuthenticationViewModel : ObservableObject
     private async Task  LogoutAsync()
     {
         CurrentAccount = null;
+        UserSession.CurrentAccount = null;
 
         UsernameLogin = string.Empty;
         PasswordLogin = string.Empty;

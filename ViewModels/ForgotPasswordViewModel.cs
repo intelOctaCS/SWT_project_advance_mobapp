@@ -2,14 +2,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Services;
 using SWT_project_advance_mobapp.Views;
+using CommunityToolkit.Maui.Extensions;
 using MauiAlerts = CommunityToolkit.Maui.Alerts;
 namespace ViewModels;
 
 public partial class ForgotPasswordViewModel : ObservableObject
 {
-    private readonly ChangePasswordService _changePasswordService;
+    private readonly PasswordResetService _passwordResetService;
     private string _sentCode = string.Empty;
-    private bool _isBusy;
+    private string _pendingRoute = string.Empty;
 
     [ObservableProperty]
     private string email = string.Empty;
@@ -30,9 +31,34 @@ public partial class ForgotPasswordViewModel : ObservableObject
 
     [ObservableProperty]
     private bool resendCodeButtonIsVisible;
+
+    [ObservableProperty]
+    private bool isBusy;
+
+    [ObservableProperty]
+    private string message = string.Empty;
+
     public ForgotPasswordViewModel()
     {
-        _changePasswordService = new ChangePasswordService();
+        _passwordResetService = new PasswordResetService();
+    }
+
+    private void ShowProcessingPopup()
+    {
+        Message = string.Empty;
+        _pendingRoute = string.Empty;
+        var popup = new ProcessingPopup(this);
+        Shell.Current.ShowPopup(popup);
+    }
+
+    public async Task ContinueAsync()
+    {
+        var route = _pendingRoute;
+        _pendingRoute = string.Empty;
+        if (!string.IsNullOrEmpty(route))
+        {
+            await Shell.Current.GoToAsync(route);
+        }
     }
 
     private async Task StartCountDownAsync()
@@ -54,28 +80,32 @@ public partial class ForgotPasswordViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Email))
         {
-            await MauiAlerts.Toast.Make("Please enter your email.").Show();
+            Message = "Please enter your email.";
+            await MauiAlerts.Toast.Make(Message).Show();
             return false;
         }
 
         try
         {
             var code = Random.Shared.Next(100000, 1000000).ToString();
-            var sent = await _changePasswordService.SendVerificationCodeAsync(Email.Trim(), code);
+            var sent = await _passwordResetService.SendVerificationCodeAsync(Email.Trim(), code);
             if (!sent)
             {
-                await MauiAlerts.Toast.Make("No account found with that email.").Show();
+                Message = "No account found with that email.";
+                await MauiAlerts.Toast.Make(Message).Show();
                 return false;
             }
 
             _sentCode = code;
             _ = StartCountDownAsync();
+            Message = $"Verification code sent to {Email.Trim()}.";
             return true;
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Request code failed: {ex.Message}");
-            await MauiAlerts.Toast.Make("Failed to send the code. Please try again.").Show();
+            Message = ex is SmtpEmailException ? ex.Message : "Failed to send the code. Please try again.";
+            await MauiAlerts.Toast.Make(Message).Show();
             return false;
         }
     }
@@ -83,43 +113,46 @@ public partial class ForgotPasswordViewModel : ObservableObject
     [RelayCommand]
     private async Task RequestCodeAsync()
     {
-        if (_isBusy)
+        if (IsBusy)
         {
             return;
         }
 
+        ShowProcessingPopup();
         try
         {
-            _isBusy = true;
-            await RequestCodeInternalAsync();
+            IsBusy = true;
+            if (await RequestCodeInternalAsync())
+            {
+                await MauiAlerts.Toast.Make("A new verification code was sent.").Show();
+            }
         }
         finally
         {
-            _isBusy = false;
+            IsBusy = false;
         }
     }
 
     [RelayCommand]
     private async Task SubmitEmailAsync()
     {
-        if (_isBusy)
+        if (IsBusy)
         {
             return;
         }
 
+        ShowProcessingPopup();
         try
         {
-            _isBusy = true;
-            if (!await RequestCodeInternalAsync())
+            IsBusy = true;
+            if (await RequestCodeInternalAsync())
             {
-                return;
+                _pendingRoute = nameof(EmailVerificationPage);
             }
-
-            await Shell.Current.GoToAsync(nameof(EmailVerificationPage));
         }
         finally
         {
-            _isBusy = false;
+            IsBusy = false;
         }
     }
 
@@ -139,13 +172,14 @@ public partial class ForgotPasswordViewModel : ObservableObject
         }
 
         VerificationCode = string.Empty;
+        await MauiAlerts.Toast.Make("Email verified successfully.").Show();
         await Shell.Current.GoToAsync(nameof(ChangePasswordPage));
     }
 
     [RelayCommand]
     private async Task ChangePasswordAsync()
     {
-        if (_isBusy)
+        if (IsBusy)
         {
             return;
         }
@@ -162,14 +196,17 @@ public partial class ForgotPasswordViewModel : ObservableObject
             return;
         }
 
+        ShowProcessingPopup();
         try
         {
-            _isBusy = true;
+            IsBusy = true;
+            Message = "Changing your password...";
 
-            var changed = await _changePasswordService.ChangePasswordAsync(Email.Trim(), NewPassword);
+            var changed = await _passwordResetService.ChangePasswordAsync(Email.Trim(), NewPassword);
             if (!changed)
             {
-                await MauiAlerts.Toast.Make("No account found with that email.").Show();
+                Message = "No account found with that email.";
+                await MauiAlerts.Toast.Make(Message).Show();
                 return;
             }
 
@@ -178,17 +215,19 @@ public partial class ForgotPasswordViewModel : ObservableObject
             NewPassword = string.Empty;
             ConfirmNewPassword = string.Empty;
 
+            _pendingRoute = "//AuthenticationPage";
+            Message = "Password changed successfully. You can now log in.";
             await MauiAlerts.Toast.Make("Password changed successfully.").Show();
-            await Shell.Current.GoToAsync("//AuthenticationPage");
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Change password failed: {ex.Message}");
-            await MauiAlerts.Toast.Make("Failed to change the password. Please try again.").Show();
+            Message = "Failed to change the password. Please try again.";
+            await MauiAlerts.Toast.Make(Message).Show();
         }
         finally
         {
-            _isBusy = false;
+            IsBusy = false;
         }
     }
     
