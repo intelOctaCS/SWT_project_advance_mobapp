@@ -8,23 +8,26 @@
     Shell.TabBarIsVisible="False"
     Title="SWT_project_advance_mobapp">
 
-    <ShellContent
-        Route="WelcomePage"
-        ContentTemplate="{DataTemplate local:WelcomePage}"
-        Shell.NavBarIsVisible="False"
-        Shell.TabBarIsVisible="False" />
+    <!-- One root shell item: no bottom tab bar is created at the top level. -->
+    <!-- Welcome (launch), Authentication (root stack: login + sign-up + forgot password + verification), Main. -->
+    <ShellItem Route="Main">
+        <ShellContent
+            Route="WelcomePage"
+            ContentTemplate="{DataTemplate local:WelcomePage}"
+            Shell.NavBarIsVisible="False"
+            Title="Welcome" />
 
-    <ShellContent
-        Route="AuthenticationPage"
-        ContentTemplate="{DataTemplate local:AuthenticationPage}"
-        Shell.NavBarIsVisible="False"
-        Shell.TabBarIsVisible="False" />
+        <ShellContent
+            Route="AuthenticationPage"
+            ContentTemplate="{DataTemplate local:AuthenticationPage}"
+            Shell.NavBarIsVisible="False"
+            Title="Sign in" />
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Shell.NavBarIsVisible="False"
-        Shell.TabBarIsVisible="False"
-        Route="MainPage" />
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Shell.NavBarIsVisible="False"
+            Route="MainPage" />
+    </ShellItem>
 
 </Shell>

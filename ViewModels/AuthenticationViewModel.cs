@@ -9,7 +9,9 @@ using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Maui.Views;
 using Repositories;
 using Microsoft.IdentityModel.Tokens;
+#if ANDROID
 using Android.Accounts;
+#endif
 namespace ViewModels;
 
 public partial class AuthenticationViewModel : ObservableObject
