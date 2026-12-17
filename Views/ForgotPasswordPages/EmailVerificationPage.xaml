@@ -1,84 +1,83 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SWT_project_advance_mobapp.Views.EmailVerificationPage"
              xmlns:vm="clr-namespace:ViewModels"
+             xmlns:controls="clr-namespace:SWT_project_advance_mobapp.Controls"
+             x:Class="SWT_project_advance_mobapp.Views.EmailVerificationPage"
              x:DataType="vm:ForgotPasswordViewModel"
              Title="Verification"
-             Shell.BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
-             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},Dark ={StaticResource DarkBackground}}"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="All">
 
-             >
-    <Grid HorizontalOptions="Center"
-        Margin="20"
-        RowSpacing="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-        </Grid.RowDefinitions>
-        <Label 
-            Grid.Row="0" 
-            Text="Enter Verification Code"
-            HorizontalTextAlignment="Center"
-            FontAttributes="Bold"
-            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-            />
-        <VerticalStackLayout Grid.Row="1"
-            Spacing="10"
-            >
-             <Border 
-                Stroke="Transparent"
-                WidthRequest="250"
-                BackgroundColor="{AppThemeBinding 
-                        Light={StaticResource LightSurface}, 
-                        Dark={StaticResource DarkSurface}}"
-                StrokeShape="RoundRectangle 10"
-                >
-                <Entry 
-                    Margin="10,0,0,0"
-                    Placeholder="Enter Code" 
-                    Text="{Binding VerificationCode}"
-                    Keyboard="Numeric"/>
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource AuthBackgroundGlow}" Offset="0" />
+            <GradientStop Color="{StaticResource AuthBackground}" Offset="0.42" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
 
+    <ScrollView>
+        <VerticalStackLayout Padding="20,14,20,24"
+                             Spacing="0"
+                             MaximumWidthRequest="480"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Center">
+
+            <controls:AuthTopBar BackCommand="{Binding GoBackCommand}" />
+
+            <Image Source="orb_logo.svg"
+                   WidthRequest="130"
+                   HeightRequest="130"
+                   HorizontalOptions="Center"
+                   Margin="0,26,0,0"
+                   SemanticProperties.Description="Glowing green travel orb" />
+
+            <Label Text="Check Your Email"
+                   Style="{StaticResource AuthTitle}"
+                   Margin="0,6,0,0"
+                   SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Text="Enter the 5-digit verification code we sent to your email."
+                   Style="{StaticResource AuthSubtitle}"
+                   Margin="0,10,0,0" />
+
+            <Label Text="Verification code*"
+                   Style="{StaticResource AuthFieldLabel}"
+                   Margin="2,34,0,8" />
+            <Border Style="{StaticResource AuthInputBorder}">
+                <Entry Text="{Binding VerificationCode}"
+                       Placeholder="Enter code"
+                       Keyboard="Numeric"
+                       MaxLength="6"
+                       Style="{StaticResource AuthEntry}"
+                       ReturnType="Done" />
             </Border>
-            <VerticalStackLayout 
-                WidthRequest="250">
-                <Label
-                    Text="Resend Code"
-                    IsVisible="{Binding ResendCodeButtonIsVisible}"
-                    TextColor="#FF9B30FE"
-                    TextDecorations="Underline"
-                    HorizontalTextAlignment="Center"
-                    >
-                    
+
+            <!-- Resend link or countdown -->
+            <Grid Margin="0,14,0,0" HorizontalOptions="Center">
+                <Label Text="Resend Code"
+                       IsVisible="{Binding ResendCodeButtonIsVisible}"
+                       Style="{StaticResource AuthLinkLabel}"
+                       TextColor="{StaticResource AuthAccent}">
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding RequestCodeCommand}"/>
+                        <TapGestureRecognizer Command="{Binding RequestCodeCommand}" />
                     </Label.GestureRecognizers>
-                    
                 </Label>
-                <HorizontalStackLayout 
-                    IsVisible="{Binding ResendCountDownIsVisible}"
-                    HorizontalOptions="Center"
-                    Spacing="3">
-
-                    <Label Text="Resend Code in" 
-                            TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}"/>
-                    <Label Text="{Binding ResendCountdown}" TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}" />
-                    <Label Text="s" 
-                        TextColor="{AppThemeBinding Light={StaticResource LightText},Dark ={StaticResource DarkText}}"/>
-
+                <HorizontalStackLayout IsVisible="{Binding ResendCountDownIsVisible}" Spacing="4">
+                    <Label Text="Resend code in" Style="{StaticResource AuthFooterLabel}" />
+                    <Label Text="{Binding ResendCountdown}"
+                           Style="{StaticResource AuthLinkLabel}"
+                           TextColor="{StaticResource AuthAccent}" />
+                    <Label Text="s" Style="{StaticResource AuthFooterLabel}" />
                 </HorizontalStackLayout>
-            </VerticalStackLayout>
+            </Grid>
 
-
+            <Button Text="Verify"
+                    ImageSource="icon_wand.svg"
+                    ContentLayout="Left,8"
+                    Style="{StaticResource AuthPrimaryButton}"
+                    Command="{Binding VerifyCodeCommand}"
+                    Margin="0,26,0,0" />
         </VerticalStackLayout>
-        <Button Grid.Row="2"
-            Margin="0, 20, 0 ,0"
-            Text="Verify"
-            Command="{Binding VerifyCodeCommand}"
-            >
-
-        </Button>
-    </Grid>
+    </ScrollView>
 </ContentPage>

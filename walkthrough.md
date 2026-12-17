@@ -157,3 +157,39 @@ So an empty message takes no space.
 - Not run on an emulator. Sign-up against Supabase was not tested here.
 
 ---
+
+## Phase 4 — Forgot password redesign
+
+**Commit:** `feat(auth-ui): redesign forgot password screen`
+
+### What and why
+
+The Forgot Password screen now matches the reference: "Forgot Password?", subtitle, email field and the lime "Send Code" button. The other two steps of the same flow (verification code and new password) use the same look so the flow feels like one product.
+
+### Files modified
+
+| File | Change |
+|------|--------|
+| `Views/ForgotPasswordPages/ForgotPasswordPage.xaml` | New design with orb, back bar and lime "Send Code" that runs the existing `SubmitEmailCommand`. |
+| `Views/ForgotPasswordPages/EmailVerificationPage.xaml` | Same dark design for the code step. Keeps resend link and countdown bindings. |
+| `Views/ForgotPasswordPages/ChangePasswordPage.xaml(.cs)` | Same dark design for the new-password step, with eye toggles for both fields. |
+| `ViewModels/ForgotPasswordViewModel.cs` | Added `GoBackCommand` and `GoToLoginCommand`. Code is now 5 digits to match the on-screen text. |
+
+### How it works
+
+**Send Code flow is unchanged.** `SubmitEmailCommand` shows `ProcessingPopup`, sends the code by email, then `ContinueAsync` navigates to `EmailVerificationPage`.
+
+**Back button.** `GoBackCommand` calls `GoToAsync("..")`. Shell pops the current page and returns to the previous step. `GoToLoginCommand` uses `//AuthenticationPage` to go straight to login.
+
+**5-digit code.** The old code used 6 digits, but the reference text says "5-digit". The change is one line:
+
+```csharp
+var code = Random.Shared.Next(10000, 100000).ToString();
+```
+
+### Build result
+
+- `dotnet build SWT_project_advance_mobapp.csproj -f net10.0-android`: **Build succeeded**, 0 errors.
+- Not run on an emulator. Sending a real code by email was not tested here.
+
+---
