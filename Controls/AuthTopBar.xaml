@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SWT_project_advance_mobapp.Controls.AuthTopBar"
+             x:Name="Root">
+    <Grid ColumnDefinitions="Auto,*,Auto" HeightRequest="44">
+        <ImageButton Grid.Column="0"
+                     Source="icon_back.svg"
+                     BackgroundColor="{StaticResource AuthSurface}"
+                     WidthRequest="44"
+                     HeightRequest="44"
+                     CornerRadius="22"
+                     Padding="10"
+                     Command="{Binding BackCommand, Source={x:Reference Root}}"
+                     SemanticProperties.Description="Go back" />
+        <Image Grid.Column="2"
+               Source="icon_brand.svg"
+               WidthRequest="44"
+               HeightRequest="44"
+               SemanticProperties.Description="App logo" />
+    </Grid>
+</ContentView>
