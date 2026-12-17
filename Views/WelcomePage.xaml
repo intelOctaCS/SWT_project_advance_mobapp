@@ -3,10 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SWT_project_advance_mobapp.Views.WelcomePage"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource AuthBackground}"
              SafeAreaEdges="All">
 
-    <Grid>
+    <Grid RowDefinitions="*,Auto"
+          Padding="24,28,24,28"
+          MaximumWidthRequest="480"
+          HorizontalOptions="Fill">
+
         <!-- Soft lime glow at the top, like the reference screens -->
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -15,53 +18,46 @@
             </LinearGradientBrush>
         </Grid.Background>
 
-        <ScrollView>
-            <Grid RowDefinitions="*,Auto"
-                  Padding="24,32,24,28"
-                  MaximumWidthRequest="480"
-                  HorizontalOptions="Fill">
+        <ScrollView Grid.Row="0" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="0"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
 
-                <VerticalStackLayout Grid.Row="0"
-                                     Spacing="0"
-                                     VerticalOptions="Center"
-                                     HorizontalOptions="Center">
+                <Image Source="orb_logo.svg"
+                       WidthRequest="210"
+                       HeightRequest="210"
+                       HorizontalOptions="Center"
+                       SemanticProperties.Description="Glowing green travel orb" />
 
-                    <Image Source="orb_logo.svg"
-                           WidthRequest="210"
-                           HeightRequest="210"
-                           HorizontalOptions="Center"
-                           SemanticProperties.Description="Glowing green travel orb" />
+                <Label Text="AI TRAVEL"
+                       Style="{StaticResource AuthFooterLabel}"
+                       FontFamily="OpenSansSemibold"
+                       CharacterSpacing="3"
+                       TextColor="{StaticResource AuthAccent}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,4,0,14" />
 
-                    <Label Text="AI TRAVEL"
-                           Style="{StaticResource AuthFooterLabel}"
-                           FontFamily="OpenSansSemibold"
-                           CharacterSpacing="3"
-                           TextColor="{StaticResource AuthAccent}"
-                           HorizontalTextAlignment="Center"
-                           Margin="0,4,0,14" />
+                <Label Text="Travel Smarter,&#10;Not Harder."
+                       Style="{StaticResource AuthTitle}"
+                       FontSize="34"
+                       SemanticProperties.HeadingLevel="Level1" />
 
-                    <Label Text="Travel Smarter,&#10;Not Harder."
-                           Style="{StaticResource AuthTitle}"
-                           FontSize="34"
-                           SemanticProperties.HeadingLevel="Level1" />
-
-                    <Label Text="Plan your next trip in seconds. Smart routes, personal picks, and a journey made for you."
-                           Style="{StaticResource AuthSubtitle}"
-                           Margin="0,14,0,0" />
-                </VerticalStackLayout>
-
-                <VerticalStackLayout Grid.Row="1" Spacing="14" Margin="0,36,0,0">
-                    <Button x:Name="GetStartedButton"
-                            Text="Get Started"
-                            Style="{StaticResource AuthPrimaryButton}"
-                            Clicked="OnGetStartedClicked"
-                            SemanticProperties.Hint="Opens the sign in page" />
-
-                    <Button Text="I already have an account"
-                            Style="{StaticResource AuthOutlineButton}"
-                            Clicked="OnSignInClicked" />
-                </VerticalStackLayout>
-            </Grid>
+                <Label Text="Plan your next trip in seconds. Smart routes, personal picks, and a journey made for you."
+                       Style="{StaticResource AuthSubtitle}"
+                       Margin="0,14,0,0" />
+            </VerticalStackLayout>
         </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="14" Margin="0,24,0,0">
+            <Button x:Name="GetStartedButton"
+                    Text="Get Started"
+                    Style="{StaticResource AuthPrimaryButton}"
+                    Clicked="OnGetStartedClicked"
+                    SemanticProperties.Hint="Opens the sign in page" />
+
+            <Button Text="I already have an account"
+                    Style="{StaticResource AuthOutlineButton}"
+                    Clicked="OnSignInClicked" />
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>

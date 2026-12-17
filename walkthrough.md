@@ -244,3 +244,60 @@ protected override void OnAppearing()
 - Not run on an emulator. The full click-through flow was not tested here.
 
 ---
+
+## Phase 6 — Responsiveness and usability
+
+**Commit:** `fix(ui): refine responsiveness and usability`
+
+### What and why
+
+Small screens, tall screens, and fingers need extra care. This phase fixes layout stiffness and small tap targets.
+
+### Files modified
+
+| File | Change |
+|------|--------|
+| `Views/WelcomePage.xaml` | Content and buttons now share a `Grid` with `*` / `Auto` rows. The buttons stay at the bottom; the content scrolls if the screen is short. |
+| `Views/ForgotPasswordPages/ForgotPasswordPage.xaml` | Removed the fixed `Margin="0,340,0,0"` spacer. The footer is pinned to the bottom row, so it never overlaps or floats in the middle. |
+| `Views/AuthenticationPage.xaml`, `Views/ForgotPasswordPages/ChangePasswordPage.xaml` | Eye icons now sit inside a 44x44 grid. The tap area is bigger, the icon stays 20x20. |
+| `Views/AuthenticationPage.xaml` | "Forgot Password?" has extra padding so it is easier to tap. |
+| `Resources/Images/icon_google.svg`, `icon_apple.svg`, `icon_wand.svg` | Native size set to 20x20 so the icons fit inside buttons. |
+
+### How it works
+
+**Pinned footer with scrolling form.**
+```xml
+<Grid RowDefinitions="*,Auto">
+    <ScrollView Grid.Row="0"> ...form... </ScrollView>
+    <HorizontalStackLayout Grid.Row="1"> ...footer... </HorizontalStackLayout>
+</Grid>
+```
+Row `*` takes the free space. Row `Auto` takes only what the footer needs. On a small screen, the form scrolls and the footer stays reachable.
+
+**Tap targets.** The full-width auth screens already use a `MaximumWidthRequest="480"` stack, so on tablets the form does not stretch too wide.
+
+### Build result
+
+- `dotnet build SWT_project_advance_mobapp.csproj -f net10.0-android`: **Build succeeded**, 0 errors.
+- Not run on an emulator. Layout on real screen sizes was not viewed here.
+
+---
+
+## Commit log
+
+| Commit | Message |
+|--------|---------|
+| `1092e3f` | `feat(ui): add design foundation and welcome page` |
+| `f1d7cf7` | `feat(auth-ui): redesign login screen` |
+| `d9a7444` | `feat(auth-ui): redesign registration screen` |
+| `338e29d` | `feat(auth-ui): redesign forgot password screen` |
+| `d688895` | `feat(navigation): integrate authentication flow` |
+| _(this phase)_ | `fix(ui): refine responsiveness and usability` |
+
+## Notes and limits
+
+- Google/Apple buttons show a "Coming soon" toast. No OAuth backend exists.
+- Login accepts an email address or a username. Old accounts still work.
+- Verification codes are now 5 digits to match the on-screen text.
+- The two old modified files (`Resources/Raw/gmailsettings.json`, `SWT_project_advance_mobapp.csproj`) were not staged.
+- No emulator test was done in this session. Please run the app on the Pixel 7 emulator and check each screen.
