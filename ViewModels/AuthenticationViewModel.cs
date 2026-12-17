@@ -14,6 +14,10 @@ namespace ViewModels;
 
 public partial class AuthenticationViewModel : ObservableObject
 {
+    // Border colors for the sign-up inputs: normal border, or red on error.
+    private static readonly Color NormalBoxColor = Color.FromArgb("#2B3022");
+    private static readonly Color ErrorBoxColor = Color.FromArgb("#FF6B6B");
+
     private readonly AuthenticationService _authenticationService;
      private AccountRepository _accountRepository ;
     // Sign up Inputs
@@ -37,21 +41,23 @@ public partial class AuthenticationViewModel : ObservableObject
     [ObservableProperty]
     private string usernameSignUpMessage = string.Empty;
     [ObservableProperty]
-    private Color usernameSignUpBox= Colors.Transparent;
+    private Color usernameSignUpBox= NormalBoxColor;
     [ObservableProperty]
     private string passwordSignUpMessage = string.Empty;
     [ObservableProperty]
-    private Color passwordSignUpBox = Colors.Transparent;
+    private Color passwordSignUpBox = NormalBoxColor;
     [ObservableProperty]
     private string emailSignUpMessage = string.Empty;
     [ObservableProperty]
-    private Color emailSignUpBox = Colors.Transparent;
+    private Color emailSignUpBox = NormalBoxColor;
 
     //Login Inputs
     [ObservableProperty]
-    private string usernameLogin = string.Empty;
+    private string emailLogin = string.Empty;
     [ObservableProperty]
     private string passwordLogin = string.Empty;
+    [ObservableProperty]
+    private bool rememberMe;
 
     [ObservableProperty]
     private bool isBusy;
@@ -78,6 +84,18 @@ public partial class AuthenticationViewModel : ObservableObject
     [ObservableProperty]
     private bool isSignUpVisible = false;
     [RelayCommand]
+    private async Task GoBackAsync()
+    {
+        await Shell.Current.GoToAsync("//WelcomePage");
+    }
+
+    [RelayCommand]
+    private async Task SocialLoginAsync(string? provider)
+    {
+        await MauiAlerts.Toast.Make($"{provider} sign-in is coming soon.").Show();
+    }
+
+    [RelayCommand]
     private void ShowLogin()
     {
         IsLoginVisible=true;
@@ -91,52 +109,52 @@ public partial class AuthenticationViewModel : ObservableObject
         PasswordSignUp=string.Empty;
         IsLoginVisible=false;
         IsSignUpVisible=true;    
-        UsernameSignUpBox=Colors.Transparent;
-        PasswordSignUpBox=Colors.Transparent;
-        EmailSignUpBox=Colors.Transparent;
+        UsernameSignUpBox=NormalBoxColor;
+        PasswordSignUpBox=NormalBoxColor;
+        EmailSignUpBox=NormalBoxColor;
     }
 
     partial void OnUsernameSignUpChanged(string value)
     {
         if(string.IsNullOrWhiteSpace(value))
         {
-            UsernameSignUpBox= Colors.Red;
+            UsernameSignUpBox= ErrorBoxColor;
             UsernameSignUpMessage = "Username is required.";
 
             return;
         }
         if(value.Length <= 4)
         {
-            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpBox = ErrorBoxColor;
             UsernameSignUpMessage = "must be at least 4 characters.";
             return;
         }
 
-        UsernameSignUpBox=Colors.Transparent;
+        UsernameSignUpBox=NormalBoxColor;
         UsernameSignUpMessage = "";
     }
     partial void OnPasswordSignUpChanged(string value)
     {
         if(string.IsNullOrWhiteSpace(value))
         {
-            PasswordSignUpBox= Colors.Red;
+            PasswordSignUpBox= ErrorBoxColor;
             PasswordSignUpMessage = "Username is required.";
 
             return;
         }
         if(value.Length <= 4)
         {
-            PasswordSignUpBox = Colors.Red;
+            PasswordSignUpBox = ErrorBoxColor;
             PasswordSignUpMessage = "must be at least 4 characters.";
             return;
         }
-        PasswordSignUpBox=Colors.Transparent;
+        PasswordSignUpBox=NormalBoxColor;
         PasswordSignUpMessage="";
         
     }
     partial void OnEmailSignUpChanged(string value)
     {
-        EmailSignUpBox=Colors.Transparent;
+        EmailSignUpBox=NormalBoxColor;
         EmailSignUpMessage="";
     }
     private async Task<bool> InputValidationsSignUpAsync()
@@ -146,7 +164,7 @@ public partial class AuthenticationViewModel : ObservableObject
         bool isValid = true;
         if(UsernameSignUp.Length <= 4)
         {
-            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpBox = ErrorBoxColor;
             UsernameSignUpMessage = "must be at least 4 characters.";
             isValid = false;
 
@@ -154,12 +172,12 @@ public partial class AuthenticationViewModel : ObservableObject
         if(string.IsNullOrWhiteSpace(UsernameSignUp))
         {
             UsernameSignUpMessage = "Username is required.";
-            UsernameSignUpBox = Colors.Red;
+            UsernameSignUpBox = ErrorBoxColor;
             isValid = false;
         }
         if(PasswordSignUp.Length <= 4)
         {
-            PasswordSignUpBox = Colors.Red;
+            PasswordSignUpBox = ErrorBoxColor;
             PasswordSignUpMessage = "must be at least 4 characters.";
             isValid = false;
 
@@ -167,7 +185,7 @@ public partial class AuthenticationViewModel : ObservableObject
         if(string.IsNullOrWhiteSpace(PasswordSignUp))
         {
             PasswordSignUpMessage = "Password is required.";
-            PasswordSignUpBox=Colors.Red;
+            PasswordSignUpBox=ErrorBoxColor;
             isValid = false;
         }
         if(!string.IsNullOrWhiteSpace(UsernameSignUp))
@@ -175,7 +193,7 @@ public partial class AuthenticationViewModel : ObservableObject
             var accountByUsername = await _accountRepository.GetAccountByUsernameAsync(UsernameSignUp);
             if(accountByUsername != null)
             {
-                UsernameSignUpBox = Colors.Red;
+                UsernameSignUpBox = ErrorBoxColor;
                 UsernameSignUpMessage = "Username already exists.";
                 isValid = false;
             }
@@ -186,7 +204,7 @@ public partial class AuthenticationViewModel : ObservableObject
             var accountByEmail = await _accountRepository.GetAccountByEmailAsync(EmailSignUp);
             if(accountByEmail != null)
             {
-                EmailSignUpBox= Colors.Red;
+                EmailSignUpBox= ErrorBoxColor;
                 EmailSignUpMessage="Email already used.";
                 isValid = false;
             }
@@ -285,14 +303,20 @@ public partial class AuthenticationViewModel : ObservableObject
         {
             IsBusy = true;
 
+            if (string.IsNullOrWhiteSpace(EmailLogin) || string.IsNullOrWhiteSpace(PasswordLogin))
+            {
+                await MauiAlerts.Toast.Make("Please enter your email and password.").Show();
+                return;
+            }
+
             var account = await _authenticationService.LoginAsync(
-                UsernameLogin,
+                EmailLogin,
                 PasswordLogin
             );
 
             if (account == null)
             {
-                await MauiAlerts.Toast.Make("Invalid username or password.").Show();
+                await MauiAlerts.Toast.Make("Invalid email or password.").Show();
                 return;
             }
 
@@ -321,7 +345,7 @@ public partial class AuthenticationViewModel : ObservableObject
         CurrentAccount = null;
         UserSession.CurrentAccount = null;
 
-        UsernameLogin = string.Empty;
+        EmailLogin = string.Empty;
         PasswordLogin = string.Empty;
 
         await Task.CompletedTask;

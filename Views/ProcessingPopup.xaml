@@ -5,39 +5,34 @@
                 x:Class="SWT_project_advance_mobapp.Views.ProcessingPopup"
                 xmlns:vm="clr-namespace:ViewModels"
                 x:DataType="vm:ForgotPasswordViewModel"
-                BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},
-                    Dark={StaticResource DarkBackground}}">
+                BackgroundColor="{StaticResource AuthBackground}">
     <toolkit:Popup.Resources>
         <ResourceDictionary>
             <toolkit:InvertedBoolConverter x:Key="InverseBoolConverted" />
         </ResourceDictionary>
     </toolkit:Popup.Resources>
 
-    <Grid Padding="30">
-
-        <VerticalStackLayout
-            Spacing="20"
-            IsVisible="{Binding IsBusy}"
-            VerticalOptions="Center">
-
+    <Grid Padding="28" WidthRequest="300">
+        <VerticalStackLayout Spacing="20"
+                             IsVisible="{Binding IsBusy}"
+                             VerticalOptions="Center">
             <ActivityIndicator IsRunning="{Binding IsBusy}"
-                            HorizontalOptions="Center" />
-
+                               Color="{StaticResource AuthAccent}"
+                               HorizontalOptions="Center" />
             <Label Text="Processing..."
-                HorizontalTextAlignment="Center" />
+                   TextColor="{StaticResource AuthMutedText}"
+                   HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
 
-        <VerticalStackLayout
-            Spacing="20"
-            IsVisible="{Binding IsBusy, Converter={StaticResource InverseBoolConverted}}"
-            VerticalOptions="Center">
-
+        <VerticalStackLayout Spacing="20"
+                             IsVisible="{Binding IsBusy, Converter={StaticResource InverseBoolConverted}}"
+                             VerticalOptions="Center">
             <Label Text="{Binding Message}"
-                HorizontalTextAlignment="Center" />
-
+                   TextColor="{StaticResource AuthText}"
+                   HorizontalTextAlignment="Center" />
             <Button Text="Continue"
-                Clicked="OnButtonClicked" />
+                    Style="{StaticResource AuthPrimaryButton}"
+                    Clicked="OnButtonClicked" />
         </VerticalStackLayout>
-
     </Grid>
 </toolkit:Popup>

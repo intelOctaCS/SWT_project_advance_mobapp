@@ -1,227 +1,303 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SWT_project_advance_mobapp.Views.AuthenticationPage"
-             Title="AuthenticationPage"
              xmlns:vm="clr-namespace:ViewModels"
+             xmlns:controls="clr-namespace:SWT_project_advance_mobapp.Controls"
+             xmlns:converters="clr-namespace:SWT_project_advance_mobapp.Converters"
+             x:Class="SWT_project_advance_mobapp.Views.AuthenticationPage"
              x:DataType="vm:AuthenticationViewModel"
-            BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}"
-             SafeAreaEdges="All"
-             >
-    <VerticalStackLayout 
-        VerticalOptions="Center" 
-        HorizontalOptions="Center" 
-        Spacing="20">
-            <Grid VerticalOptions="Center" 
-            IsVisible="{Binding IsLoginVisible}" 
-            HorizontalOptions="Center" 
-            RowSpacing="20"
-            >
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto" />
-                    <RowDefinition Height="auto" />
-                    <RowDefinition  Height="auto" />
-                </Grid.RowDefinitions>
-                <Label Text="Login" 
-                    FontSize="  30"
-                    TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-                    SemanticProperties.HeadingLevel="Level1"
-                    HorizontalTextAlignment="Center"
-                    FontAttributes="Bold" />
-                
-                <VerticalStackLayout Grid.Row ="1" Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
-                    <Label 
-                        Text="Username" 
-                        TextColor="{AppThemeBinding 
-                                Light={StaticResource LightText}, 
-                                Dark={StaticResource DarkText}}"/>
-                    <Border 
-                        Stroke="Transparent"
-                        BackgroundColor="{AppThemeBinding 
-                        Light={StaticResource LightSurface}, 
-                        Dark={StaticResource DarkSurface}}"
-                        StrokeThickness="1"
-                        WidthRequest="250"
-                            StrokeShape="RoundRectangle 10">
-                        <Entry Placeholder="Enter Username" 
-                            Margin="10, 0,0,0"
-                              Text="{Binding UsernameLogin}"/>
-                    </Border>
-                    <Grid ColumnDefinitions="*, Auto" >
-                    <Label Grid.Column="0"
-                        Text="Password" 
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-                    <Label Grid.Column="1" 
-                        TextColor="#FF9B30FE"
-                        HorizontalTextAlignment="End" 
-                        Text="Forgot Password?">
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="All">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource AuthBackgroundGlow}" Offset="0" />
+            <GradientStop Color="{StaticResource AuthBackground}" Offset="0.42" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <converters:StringNotEmptyConverter x:Key="StringNotEmpty" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- ================= LOGIN ================= -->
+        <ScrollView IsVisible="{Binding IsLoginVisible}">
+            <VerticalStackLayout Padding="20,14,20,24"
+                                 Spacing="0"
+                                 MaximumWidthRequest="480"
+                                 HorizontalOptions="Fill"
+                                 VerticalOptions="Center">
+
+                <controls:AuthTopBar BackCommand="{Binding GoBackCommand}" />
+
+                <Image Source="orb_logo.svg"
+                       WidthRequest="150"
+                       HeightRequest="150"
+                       HorizontalOptions="Center"
+                       Margin="0,8,0,0"
+                       SemanticProperties.Description="Glowing green travel orb" />
+
+                <Label Text="Welcome Back!"
+                       Style="{StaticResource AuthTitle}"
+                       Margin="0,6,0,0"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Label Text="Sign in to access smart, personalized travel plans made for you."
+                       Style="{StaticResource AuthSubtitle}"
+                       Margin="0,10,0,0" />
+
+                <!-- Email -->
+                <Label Text="Email address*"
+                       Style="{StaticResource AuthFieldLabel}"
+                       Margin="2,26,0,8" />
+                <Border Style="{StaticResource AuthInputBorder}">
+                    <Entry Text="{Binding EmailLogin}"
+                           Placeholder="example@gmail.com"
+                           Keyboard="Email"
+                           Style="{StaticResource AuthEntry}"
+                           ReturnType="Next" />
+                </Border>
+
+                <!-- Password -->
+                <Label Text="Password*"
+                       Style="{StaticResource AuthFieldLabel}"
+                       Margin="2,16,0,8" />
+                <Border Style="{StaticResource AuthInputBorder}">
+                    <Grid ColumnDefinitions="*,44">
+                        <Entry x:Name="PasswordEntry"
+                               Grid.Column="0"
+                               Text="{Binding PasswordLogin}"
+                               Placeholder="@Sn123hsn#"
+                               IsPassword="True"
+                               Style="{StaticResource AuthEntry}" />
+                        <Grid Grid.Column="1"
+                              WidthRequest="44"
+                              HeightRequest="44"
+                              VerticalOptions="Center"
+                              SemanticProperties.Description="Show or hide password">
+                            <Image x:Name="EyeImage"
+                                   Source="eye_slash.svg"
+                                   HeightRequest="20"
+                                   WidthRequest="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEyeTapped" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Remember me / Forgot password -->
+                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,10,0,0">
+                    <CheckBox Grid.Column="0"
+                              IsChecked="{Binding RememberMe}"
+                              Color="{StaticResource AuthAccent}"
+                              SemanticProperties.Description="Remember me" />
+                    <Label Grid.Column="1"
+                           Text="Remember me"
+                           Style="{StaticResource AuthFooterLabel}"
+                           VerticalOptions="Center"
+                           Margin="-6,0,0,0" />
+                    <Label Grid.Column="2"
+                           Text="Forgot Password?"
+                           Style="{StaticResource AuthLinkLabel}"
+                           FontSize="12"
+                           VerticalOptions="Center"
+                           Padding="8,12"
+                           Margin="0,-12,-8,-12">
                         <Label.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnForgotPasswordTapped"/>
+                            <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
                         </Label.GestureRecognizers>
                     </Label>
+                </Grid>
 
-                    </Grid>
+                <!-- Primary action -->
+                <Button Text="Sign in"
+                        ImageSource="icon_wand.svg"
+                        ContentLayout="Left,8"
+                        Style="{StaticResource AuthPrimaryButton}"
+                        Command="{Binding LoginCommand}"
+                        Margin="0,22,0,0" />
 
-                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
-                            Stroke="Transparent"
-                            StrokeThickness="1"
-                            WidthRequest="250"
-                            StrokeShape="RoundRectangle 10">
-                        <HorizontalStackLayout>
-                            <Entry 
-                                x:Name="PasswordEntry"
-                                Placeholder="Enter Password" 
-                                WidthRequest="210"
-                                Margin="10, 0,0,0"  
-                                Text="{Binding PasswordLogin}" 
-                                />
-                            <Image 
-                                x:Name="EyeImage"
-                                Source="eye_show.svg" 
-                                HeightRequest="20" 
-                                WidthRequest="20" 
-                                HorizontalOptions="End" 
-                                SemanticProperties.Description="Show Password or Hide Password"
-                                VerticalOptions="Center"
-                                >
-                                <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnEyeTapped"/>
-                                </Image.GestureRecognizers>
-                            </Image>
-                        </HorizontalStackLayout>
+                <!-- Divider -->
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12" Margin="0,22,0,0">
+                    <BoxView Grid.Column="0" Style="{StaticResource AuthDividerLine}" />
+                    <Label Grid.Column="1"
+                           Text="Or continue with"
+                           Style="{StaticResource AuthFooterLabel}"
+                           FontSize="12" />
+                    <BoxView Grid.Column="2" Style="{StaticResource AuthDividerLine}" />
+                </Grid>
 
-                    </Border>
-                    <HorizontalStackLayout>
-                    <CheckBox />
-                    <Label Text="Keep me logged in"
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-                        VerticalTextAlignment="Center"/>
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
+                <!-- Social buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,16,0,0">
+                    <Button Grid.Column="0"
+                            Text="Google"
+                            ImageSource="icon_google.svg"
+                            ContentLayout="Left,8"
+                            Style="{StaticResource AuthOutlineButton}"
+                            Command="{Binding SocialLoginCommand}"
+                            CommandParameter="Google" />
+                    <Button Grid.Column="1"
+                            Text="Apple"
+                            ImageSource="icon_apple.svg"
+                            ContentLayout="Left,8"
+                            Style="{StaticResource AuthOutlineButton}"
+                            Command="{Binding SocialLoginCommand}"
+                            CommandParameter="Apple" />
+                </Grid>
 
-                <VerticalStackLayout  Grid.Row="2" Spacing="10">
-
-                <Button  Text="Login"  HeightRequest="50"
-                    Command="{Binding LoginCommand}"/>
-                <Label Text="Sign up"
-                    TextDecorations="Underline"
-                    HorizontalTextAlignment="Center"
-                    TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-                        >
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ShowSignUpCommand}"/>
-                    </Label.GestureRecognizers>     
-                </Label>
-                </VerticalStackLayout>
-            </Grid>
-
-            <Grid
-                IsVisible="{Binding IsSignUpVisible}"
-                VerticalOptions="Center"
-                HorizontalOptions="Center"
-                RowSpacing="20">
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <Label Text="Sign Up"
-                    TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-                    FontSize="30"
-                    SemanticProperties.HeadingLevel="Level1"
-                    HorizontalTextAlignment="Center"
-                    FontAttributes="Bold" />
-
-                <VerticalStackLayout Grid.Row="1"
-                                    Spacing="10">
-                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
-                    <Label Text="Username" 
-                        WidthRequest="80"
-                        VerticalTextAlignment="Center"
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-                    <Label Text="{Binding UsernameSignUpMessage}" 
-                        FontSize="12"
-                        WidthRequest="150"
-                        VerticalTextAlignment="Center"
-                        TextColor="Red"/>
-                    </HorizontalStackLayout>
-
-                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
-                            StrokeThickness="1"
-                            WidthRequest="250"
-                            Stroke="{Binding UsernameSignUpBox}"
-                            StrokeShape="RoundRectangle 10">
-                        <Entry Placeholder="Enter Username"
-                            Margin="10, 0, 0, 0"    
-                            Text="{Binding UsernameSignUp}"/>
-                    </Border>
-                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
-                    <Label Text="Email" 
-                        WidthRequest="80"
-                        VerticalTextAlignment="Center"
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-                    <Label Text="{Binding EmailSignUpMessage}" 
-                        FontSize="12"
-                        WidthRequest="150"
-                        VerticalTextAlignment="Center"
-                        TextColor="Red"/>
-                    </HorizontalStackLayout>
-                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
-                            StrokeThickness="1"
-                            WidthRequest="250"
-                            Stroke="{Binding EmailSignUpBox}"
-                            StrokeShape="RoundRectangle 10">
-                        <Entry Placeholder="Enter Email"
-                            Keyboard="Email"
-                            Margin="10, 0, 0, 0"
-                            Text="{Binding EmailSignUp}"/>
-                    </Border>
-
-                    <HorizontalStackLayout Spacing="10" WidthRequest="250" >
-                    <Label Text="Password" 
-                        WidthRequest="80"
-                        VerticalTextAlignment="Center"
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
-                    <Label Text="{Binding PasswordSignUpMessage}" 
-                        FontSize="12"
-                        WidthRequest="150"
-                        VerticalTextAlignment="Center"
-                        TextColor="Red"/>
-                    </HorizontalStackLayout>
-                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
-                            StrokeThickness="1"
-                            WidthRequest="250"
-                            Stroke="{Binding PasswordSignUpBox}"
-                            StrokeShape="RoundRectangle 10">
-                        <Entry Placeholder="Enter Password"
-                            IsPassword="True"
-                            Margin="10, 0, 0, 0"
-                            Text="{Binding PasswordSignUp}"/>
-                    </Border>
-           
-                </VerticalStackLayout>
-
-                <VerticalStackLayout Grid.Row="2"
-                                    Spacing="10">
-
-                    <Button Text="Create Account"
-                            HeightRequest="50"
-                            Command="{Binding SignUpCommand}"/>
-
-                    <Label Text="Back to Login"
-                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
-                        TextDecorations="Underline"
-                        HorizontalTextAlignment="Center">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ShowLoginCommand}"/>
-                    </Label.GestureRecognizers>  
+                <!-- Footer -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,34,0,0">
+                    <Label Text="Don't have an account?" Style="{StaticResource AuthFooterLabel}" />
+                    <Label Text="Sign up" Style="{StaticResource AuthLinkLabel}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowSignUpCommand}" />
+                        </Label.GestureRecognizers>
                     </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
 
-                </VerticalStackLayout>
+        <!-- ================= SIGN UP ================= -->
+        <ScrollView IsVisible="{Binding IsSignUpVisible}">
+            <VerticalStackLayout Padding="20,14,20,24"
+                                 Spacing="0"
+                                 MaximumWidthRequest="480"
+                                 HorizontalOptions="Fill"
+                                 VerticalOptions="Center">
 
-            </Grid>
-    </VerticalStackLayout>   
-    
+                <controls:AuthTopBar BackCommand="{Binding ShowLoginCommand}" />
+
+                <Image Source="orb_logo.svg"
+                       WidthRequest="150"
+                       HeightRequest="150"
+                       HorizontalOptions="Center"
+                       Margin="0,8,0,0"
+                       SemanticProperties.Description="Glowing green travel orb" />
+
+                <Label Text="Create Your Account?"
+                       Style="{StaticResource AuthTitle}"
+                       Margin="0,6,0,0"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Label Text="Create your account to explore exciting travel destinations and adventures."
+                       Style="{StaticResource AuthSubtitle}"
+                       Margin="0,10,0,0" />
+
+                <!-- Full name (stored as Username) -->
+                <Label Text="Full Name*"
+                       Style="{StaticResource AuthFieldLabel}"
+                       Margin="2,24,0,8" />
+                <Border Style="{StaticResource AuthInputBorder}"
+                        Stroke="{Binding UsernameSignUpBox}">
+                    <Entry Text="{Binding UsernameSignUp}"
+                           Placeholder="Alex Smith"
+                           Style="{StaticResource AuthEntry}"
+                           ReturnType="Next" />
+                </Border>
+                <Label Text="{Binding UsernameSignUpMessage}"
+                       IsVisible="{Binding UsernameSignUpMessage, Converter={StaticResource StringNotEmpty}}"
+                       Style="{StaticResource AuthErrorLabel}" />
+
+                <!-- Email -->
+                <Label Text="Email address*"
+                       Style="{StaticResource AuthFieldLabel}"
+                       Margin="2,14,0,8" />
+                <Border Style="{StaticResource AuthInputBorder}"
+                        Stroke="{Binding EmailSignUpBox}">
+                    <Entry Text="{Binding EmailSignUp}"
+                           Placeholder="example@gmail.com"
+                           Keyboard="Email"
+                           Style="{StaticResource AuthEntry}"
+                           ReturnType="Next" />
+                </Border>
+                <Label Text="{Binding EmailSignUpMessage}"
+                       IsVisible="{Binding EmailSignUpMessage, Converter={StaticResource StringNotEmpty}}"
+                       Style="{StaticResource AuthErrorLabel}" />
+
+                <!-- Password -->
+                <Label Text="Password*"
+                       Style="{StaticResource AuthFieldLabel}"
+                       Margin="2,14,0,8" />
+                <Border Style="{StaticResource AuthInputBorder}"
+                        Stroke="{Binding PasswordSignUpBox}">
+                    <Grid ColumnDefinitions="*,44">
+                        <Entry x:Name="PasswordSignUpEntry"
+                               Grid.Column="0"
+                               Text="{Binding PasswordSignUp}"
+                               Placeholder="@Sn123hsn#"
+                               IsPassword="True"
+                               Style="{StaticResource AuthEntry}" />
+                        <Grid Grid.Column="1"
+                              WidthRequest="44"
+                              HeightRequest="44"
+                              VerticalOptions="Center"
+                              SemanticProperties.Description="Show or hide password">
+                            <Image x:Name="EyeSignUpImage"
+                                   Source="eye_slash.svg"
+                                   HeightRequest="20"
+                                   WidthRequest="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEyeSignUpTapped" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Label Text="{Binding PasswordSignUpMessage}"
+                       IsVisible="{Binding PasswordSignUpMessage, Converter={StaticResource StringNotEmpty}}"
+                       Style="{StaticResource AuthErrorLabel}" />
+
+                <!-- Primary action -->
+                <Button Text="Register"
+                        ImageSource="icon_wand.svg"
+                        ContentLayout="Left,8"
+                        Style="{StaticResource AuthPrimaryButton}"
+                        Command="{Binding SignUpCommand}"
+                        Margin="0,22,0,0" />
+
+                <!-- Divider -->
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12" Margin="0,22,0,0">
+                    <BoxView Grid.Column="0" Style="{StaticResource AuthDividerLine}" />
+                    <Label Grid.Column="1"
+                           Text="Or continue with"
+                           Style="{StaticResource AuthFooterLabel}"
+                           FontSize="12" />
+                    <BoxView Grid.Column="2" Style="{StaticResource AuthDividerLine}" />
+                </Grid>
+
+                <!-- Social buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,16,0,0">
+                    <Button Grid.Column="0"
+                            Text="Google"
+                            ImageSource="icon_google.svg"
+                            ContentLayout="Left,8"
+                            Style="{StaticResource AuthOutlineButton}"
+                            Command="{Binding SocialLoginCommand}"
+                            CommandParameter="Google" />
+                    <Button Grid.Column="1"
+                            Text="Apple"
+                            ImageSource="icon_apple.svg"
+                            ContentLayout="Left,8"
+                            Style="{StaticResource AuthOutlineButton}"
+                            Command="{Binding SocialLoginCommand}"
+                            CommandParameter="Apple" />
+                </Grid>
+
+                <!-- Footer -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,30,0,0">
+                    <Label Text="Already have an account?" Style="{StaticResource AuthFooterLabel}" />
+                    <Label Text="Sign In" Style="{StaticResource AuthLinkLabel}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowLoginCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

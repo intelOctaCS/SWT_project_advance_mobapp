@@ -43,6 +43,18 @@ public partial class ForgotPasswordViewModel : ObservableObject
         _passwordResetService = new PasswordResetService();
     }
 
+    [RelayCommand]
+    private async Task GoBackAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+
+    [RelayCommand]
+    private async Task GoToLoginAsync()
+    {
+        await Shell.Current.GoToAsync("//AuthenticationPage");
+    }
+
     private void ShowProcessingPopup()
     {
         Message = string.Empty;
@@ -87,7 +99,8 @@ public partial class ForgotPasswordViewModel : ObservableObject
 
         try
         {
-            var code = Random.Shared.Next(100000, 1000000).ToString();
+            // 5-digit code, as shown on the Forgot Password screen.
+            var code = Random.Shared.Next(10000, 100000).ToString();
             var sent = await _passwordResetService.SendVerificationCodeAsync(Email.Trim(), code);
             if (!sent)
             {

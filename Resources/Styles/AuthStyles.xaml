@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Reusable styles for the Welcome and Auth screens. -->
+
+    <Style x:Key="AuthTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthText}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthSubtitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthMutedText}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="1.35" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthFieldLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthText}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="2,0,0,0" />
+    </Style>
+
+    <Style x:Key="AuthInputBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthSurface}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorder}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="HeightRequest" Value="52" />
+    </Style>
+
+    <Style x:Key="AuthEntry" TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource AuthText}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource AuthPlaceholder}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+
+    <Style x:Key="AuthPrimaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthAccent}" />
+        <Setter Property="TextColor" Value="{StaticResource AuthAccentText}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CornerRadius" Value="28" />
+        <Setter Property="HeightRequest" Value="54" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource AuthAccentPressed}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AuthOutlineButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthSurface}" />
+        <Setter Property="TextColor" Value="{StaticResource AuthText}" />
+        <Setter Property="BorderColor" Value="{StaticResource AuthBorder}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="26" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource AuthSurfaceRaised}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AuthLinkLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthText}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthFooterLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthMutedText}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthDividerLine" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource AuthDivider}" />
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthErrorLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthError}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Margin" Value="4,-2,0,0" />
+    </Style>
+
+</ResourceDictionary>
