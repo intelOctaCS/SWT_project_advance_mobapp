@@ -65,3 +65,48 @@ The `//` prefix means an absolute route. It replaces the whole stack, so the bac
 - First draft of `WelcomePage.xaml` had a leftover behavior on a `BoxView`. It was removed and replaced with a `LinearGradientBrush` background for the top glow.
 
 ---
+
+## Phase 2 — Login screen redesign
+
+**Commit:** `feat(auth-ui): redesign login screen`
+
+### What and why
+
+The login view now matches the reference image: orb, "Welcome Back!", email field, password field with eye toggle, "Remember me", "Forgot Password?", the lime "Sign in" button with the wand icon, the "Or continue with" divider, Google/Apple buttons, and the footer link.
+
+### Files modified
+
+| File | Change |
+|------|--------|
+| `Views/AuthenticationPage.xaml` | New login layout. The old sign-up grid stays for now and is replaced in phase 3. |
+| `Views/AuthenticationPage.xaml.cs` | Eye toggle now sets the correct icon. |
+| `ViewModels/AuthenticationViewModel.cs` | `UsernameLogin` renamed to `EmailLogin`; added `RememberMe`, `GoBackCommand`, `SocialLoginCommand`. Empty-field check before login. |
+| `Services/AuthenticationService.cs` | `LoginAsync` takes an email **or** a username. If the text contains `@`, it looks up by email; otherwise by username. |
+
+### How it works
+
+**Email or username login.**
+```csharp
+var account = identifier.Contains('@')
+    ? await _accountRepository.GetAccountByEmailAsync(identifier)
+    : await _accountRepository.GetAccountByUsernameAsync(identifier);
+```
+This keeps old accounts usable while the screen asks for an email address.
+
+**Eye toggle.**
+```csharp
+PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
+EyeImage.Source = PasswordEntry.IsPassword ? "eye_slash.svg" : "eye_show.svg";
+```
+When the password is hidden the slashed eye shows. This is the reverse of the old code, which had the icons swapped.
+
+**Social buttons.** Google and Apple have no OAuth backend yet. `SocialLoginCommand` shows a toast: "Google sign-in is coming soon." Nothing fake is logged in.
+
+**Back button.** `GoBackCommand` runs `GoToAsync("//WelcomePage")`.
+
+### Build result
+
+- `dotnet build SWT_project_advance_mobapp.csproj -f net10.0-android`: **Build succeeded**, 0 errors.
+- Not run on an emulator. Login with a real account was not tested here.
+
+---

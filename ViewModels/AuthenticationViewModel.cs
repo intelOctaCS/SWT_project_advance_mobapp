@@ -49,9 +49,11 @@ public partial class AuthenticationViewModel : ObservableObject
 
     //Login Inputs
     [ObservableProperty]
-    private string usernameLogin = string.Empty;
+    private string emailLogin = string.Empty;
     [ObservableProperty]
     private string passwordLogin = string.Empty;
+    [ObservableProperty]
+    private bool rememberMe;
 
     [ObservableProperty]
     private bool isBusy;
@@ -77,6 +79,18 @@ public partial class AuthenticationViewModel : ObservableObject
     private bool isLoginVisible = true;
     [ObservableProperty]
     private bool isSignUpVisible = false;
+    [RelayCommand]
+    private async Task GoBackAsync()
+    {
+        await Shell.Current.GoToAsync("//WelcomePage");
+    }
+
+    [RelayCommand]
+    private async Task SocialLoginAsync(string? provider)
+    {
+        await MauiAlerts.Toast.Make($"{provider} sign-in is coming soon.").Show();
+    }
+
     [RelayCommand]
     private void ShowLogin()
     {
@@ -285,14 +299,20 @@ public partial class AuthenticationViewModel : ObservableObject
         {
             IsBusy = true;
 
+            if (string.IsNullOrWhiteSpace(EmailLogin) || string.IsNullOrWhiteSpace(PasswordLogin))
+            {
+                await MauiAlerts.Toast.Make("Please enter your email and password.").Show();
+                return;
+            }
+
             var account = await _authenticationService.LoginAsync(
-                UsernameLogin,
+                EmailLogin,
                 PasswordLogin
             );
 
             if (account == null)
             {
-                await MauiAlerts.Toast.Make("Invalid username or password.").Show();
+                await MauiAlerts.Toast.Make("Invalid email or password.").Show();
                 return;
             }
 
@@ -321,7 +341,7 @@ public partial class AuthenticationViewModel : ObservableObject
         CurrentAccount = null;
         UserSession.CurrentAccount = null;
 
-        UsernameLogin = string.Empty;
+        EmailLogin = string.Empty;
         PasswordLogin = string.Empty;
 
         await Task.CompletedTask;

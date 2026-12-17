@@ -46,16 +46,19 @@ public class AuthenticationService
     }
 
     //LOGIN
-    public async Task<AccountModel?> LoginAsync(string username, string password)
+    // Accepts an email address or a username. Old accounts can still log in by username.
+    public async Task<AccountModel?> LoginAsync(string identifier, string password)
     {
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+        if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrEmpty(password))
         {
             return null;
         }
 
-        username = username.Trim();
+        identifier = identifier.Trim();
 
-        var account = await _accountRepository.GetAccountByUsernameAsync(username);
+        var account = identifier.Contains('@')
+            ? await _accountRepository.GetAccountByEmailAsync(identifier)
+            : await _accountRepository.GetAccountByUsernameAsync(identifier);
 
         if (account == null)
         {
