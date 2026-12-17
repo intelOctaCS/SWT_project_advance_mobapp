@@ -8,6 +8,17 @@ public partial class AuthenticationPage : ContentPage
 		BindingContext = new ViewModels.AuthenticationViewModel();
 	}
 
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
+
+		// Always land on Sign in when we come back from logout or password reset.
+		if (BindingContext is ViewModels.AuthenticationViewModel viewModel)
+		{
+			viewModel.ShowLoginCommand.Execute(null);
+		}
+	}
+
 	private void OnEyeTapped(object sender, TappedEventArgs e)
 	{
 		// Show the password and a normal eye, or hide it and show the slashed eye.

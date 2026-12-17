@@ -193,3 +193,54 @@ var code = Random.Shared.Next(10000, 100000).ToString();
 - Not run on an emulator. Sending a real code by email was not tested here.
 
 ---
+
+## Phase 5 — Navigation integration
+
+**Commit:** `feat(navigation): integrate authentication flow`
+
+### What and why
+
+All screens now connect into one flow:
+
+```
+App launch -> WelcomePage
+Welcome "Get Started" / "I have an account" -> AuthenticationPage (login)
+Login "Sign up" -> sign-up view (same page, IsSignUpVisible)
+Sign-up success -> back to login view
+Login "Forgot Password?" -> ForgotPasswordPage -> EmailVerificationPage -> ChangePasswordPage
+Change password success -> AuthenticationPage (login)
+Login success -> MainPage
+MainPage logout -> AuthenticationPage (login)
+```
+
+### Files modified
+
+| File | Change |
+|------|--------|
+| `Views/AuthenticationPage.xaml.cs` | `OnAppearing` resets the page to the login view. |
+
+`AppShell.xaml` (phase 1) starts on `WelcomePage`, and `AppShell.xaml.cs` already registers the three forgot-password routes.
+
+### How it works
+
+When the user logs out or finishes a password change, the app goes to `//AuthenticationPage`. Without a reset, the page could still show the sign-up view from an earlier session. `OnAppearing` fixes this:
+
+```csharp
+protected override void OnAppearing()
+{
+    base.OnAppearing();
+    if (BindingContext is ViewModels.AuthenticationViewModel viewModel)
+    {
+        viewModel.ShowLoginCommand.Execute(null);
+    }
+}
+```
+
+`ShowLoginCommand` only changes `IsLoginVisible` / `IsSignUpVisible`. It does not touch account data.
+
+### Build result
+
+- `dotnet build SWT_project_advance_mobapp.csproj -f net10.0-android`: **Build succeeded**, 0 errors.
+- Not run on an emulator. The full click-through flow was not tested here.
+
+---
