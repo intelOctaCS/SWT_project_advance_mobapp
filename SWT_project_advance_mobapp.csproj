@@ -58,14 +58,17 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-	</ItemGroup>
+	<Page Include="Views/ForgotPasswordPage.xaml" /><Page Include="Views/ForgotPasswordEmailOtp.xaml" /><Page Include="Views/EmailVertification.xaml" /><Page Include="Views/ForgotPasswordPages/EmailVerificationPage.xaml" /><Page Include="Views/SignUpProcessingPopUp.xaml" /><Page Include="Views/ProcessingPopup.xaml" /><Page Include="Views/ForgotPasswordPages/ChangePasswordPage.xaml" /></ItemGroup>
 
 
 	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
 		<PackageReference Include="Supabase" Version="8.15.0" />
+		<Compile Remove="mailjet_test.cs" />
+		<Compile Remove="smtp_test.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -74,5 +77,11 @@
 	  <Folder Include="Repositories\" />
 	  <Folder Include="ViewModels\" />
 	</ItemGroup>
+		<ItemGroup>
+    <MauiAsset Include="appsettings.json" LogicalName="appsettings.json" />
+</ItemGroup>
 
+	<Target Name="EncryptGmailConfig" BeforeTargets="BeforeBuild" Condition="Exists('.env')">
+		<Exec Command="python3 tools/generate_gmail_config.py" />
+	</Target>
 </Project>

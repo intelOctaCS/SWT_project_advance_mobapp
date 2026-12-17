@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                x:Class="SWT_project_advance_mobapp.Views.SignUpProcessingPopup"
+                xmlns:vm="clr-namespace:ViewModels"
+                x:DataType="vm:AuthenticationViewModel"               
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},
+                    Dark={StaticResource DarkBackground}}"
+                        >
+    <toolkit:Popup.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InverseBoolConverted" />
+        </ResourceDictionary>
+    </toolkit:Popup.Resources>
+
+        <Grid
+            Padding="30">
+
+            <VerticalStackLayout
+                Spacing="20"
+                IsVisible="{Binding IsBusy}"
+                VerticalOptions="Center">
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                HorizontalOptions="Center" />
+                                
+               <Label Text="Processing your account..."
+                    HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="20"
+                IsVisible="{Binding IsBusy,Converter={StaticResource InverseBoolConverted}}"
+                VerticalOptions="Center">
+
+                <Label Text="{Binding Message}"
+                    HorizontalTextAlignment="Center" />
+
+                <Button Text="Continue" 
+                Clicked="OnButtonClicked" 
+                />
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+
+
+</toolkit:Popup>
+        
