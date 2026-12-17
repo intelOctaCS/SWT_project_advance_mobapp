@@ -4,49 +4,35 @@
                 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                 x:Class="SWT_project_advance_mobapp.Views.SignUpProcessingPopup"
                 xmlns:vm="clr-namespace:ViewModels"
-                x:DataType="vm:AuthenticationViewModel"               
-                BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground},
-                    Dark={StaticResource DarkBackground}}"
-                        >
+                x:DataType="vm:AuthenticationViewModel"
+                BackgroundColor="{StaticResource AuthBackground}">
     <toolkit:Popup.Resources>
         <ResourceDictionary>
             <toolkit:InvertedBoolConverter x:Key="InverseBoolConverted" />
         </ResourceDictionary>
     </toolkit:Popup.Resources>
 
-        <Grid
-            Padding="30">
+    <Grid Padding="28" WidthRequest="300">
+        <VerticalStackLayout Spacing="20"
+                             IsVisible="{Binding IsBusy}"
+                             VerticalOptions="Center">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               Color="{StaticResource AuthAccent}"
+                               HorizontalOptions="Center" />
+            <Label Text="Processing your account..."
+                   TextColor="{StaticResource AuthMutedText}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
 
-            <VerticalStackLayout
-                Spacing="20"
-                IsVisible="{Binding IsBusy}"
-                VerticalOptions="Center">
-
-                <ActivityIndicator IsRunning="{Binding IsBusy}"
-                                HorizontalOptions="Center" />
-                                
-               <Label Text="Processing your account..."
-                    HorizontalTextAlignment="Center" />
-
-            </VerticalStackLayout>
-
-            <VerticalStackLayout
-                Spacing="20"
-                IsVisible="{Binding IsBusy,Converter={StaticResource InverseBoolConverted}}"
-                VerticalOptions="Center">
-
-                <Label Text="{Binding Message}"
-                    HorizontalTextAlignment="Center" />
-
-                <Button Text="Continue" 
-                Clicked="OnButtonClicked" 
-                />
-
-            </VerticalStackLayout>
-
-        </Grid>
-
-
-
+        <VerticalStackLayout Spacing="20"
+                             IsVisible="{Binding IsBusy, Converter={StaticResource InverseBoolConverted}}"
+                             VerticalOptions="Center">
+            <Label Text="{Binding Message}"
+                   TextColor="{StaticResource AuthText}"
+                   HorizontalTextAlignment="Center" />
+            <Button Text="Continue"
+                    Style="{StaticResource AuthPrimaryButton}"
+                    Clicked="OnButtonClicked" />
+        </VerticalStackLayout>
+    </Grid>
 </toolkit:Popup>
-        

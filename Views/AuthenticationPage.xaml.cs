@@ -15,6 +15,12 @@ public partial class AuthenticationPage : ContentPage
 		EyeImage.Source = PasswordEntry.IsPassword ? "eye_slash.svg" : "eye_show.svg";
 	}
 
+	private void OnEyeSignUpTapped(object sender, TappedEventArgs e)
+	{
+		PasswordSignUpEntry.IsPassword = !PasswordSignUpEntry.IsPassword;
+		EyeSignUpImage.Source = PasswordSignUpEntry.IsPassword ? "eye_slash.svg" : "eye_show.svg";
+	}
+
 	private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
 	{
 		await Shell.Current.GoToAsync("ForgotPasswordPage");

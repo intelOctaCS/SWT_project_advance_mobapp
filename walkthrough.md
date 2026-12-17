@@ -110,3 +110,50 @@ When the password is hidden the slashed eye shows. This is the reverse of the ol
 - Not run on an emulator. Login with a real account was not tested here.
 
 ---
+
+## Phase 3 — Registration screen redesign
+
+**Commit:** `feat(auth-ui): redesign registration screen`
+
+### What and why
+
+The sign-up view inside `AuthenticationPage` now matches the reference: "Create Your Account?", Full Name, Email, Password with eye toggle, lime "Register" button, Google/Apple buttons, and the "Already have an account? Sign In" footer. The processing popups were also changed to the dark theme so they do not flash a white box.
+
+### Files created or modified
+
+| File | Change |
+|------|--------|
+| `Views/AuthenticationPage.xaml` | New sign-up layout. |
+| `Views/AuthenticationPage.xaml.cs` | Added `OnEyeSignUpTapped` for the sign-up password eye. |
+| `ViewModels/AuthenticationViewModel.cs` | Sign-up border colors now use `NormalBoxColor` / `ErrorBoxColor` instead of `Transparent` / `Red`. All validation and `SignUpAsync` logic is unchanged. |
+| `Converters/StringNotEmptyConverter.cs` | New converter used to hide empty validation messages. |
+| `Views/SignUpProcessingPopup.xaml`, `Views/ProcessingPopup.xaml` | Dark theme colors and shared lime button style. |
+
+### How it works
+
+**Full Name maps to Username.** The database column and ViewModel property are still `UsernameSignUp`. Only the label and placeholder changed. This keeps Supabase, the repository, and validation working with no schema change.
+
+**Validation stays the same.** Typing in a field runs the existing `On...Changed` methods. They set the error text and the border color. The border uses:
+
+```xml
+<Border Style="{StaticResource AuthInputBorder}"
+        Stroke="{Binding UsernameSignUpBox}">
+```
+
+and the message uses the converter:
+
+```xml
+<Label Text="{Binding UsernameSignUpMessage}"
+       IsVisible="{Binding UsernameSignUpMessage, Converter={StaticResource StringNotEmpty}}" />
+```
+
+So an empty message takes no space.
+
+**Old popup logic.** `SignUpProcessingPopup` still shows `IsBusy` while the account is created. On "Continue" it calls `ShowLoginCommand` when sign-up worked, or `ShowSignUpCommand` when it failed.
+
+### Build result
+
+- `dotnet build SWT_project_advance_mobapp.csproj -f net10.0-android`: **Build succeeded**, 0 errors.
+- Not run on an emulator. Sign-up against Supabase was not tested here.
+
+---
